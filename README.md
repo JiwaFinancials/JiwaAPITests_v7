@@ -4,7 +4,7 @@ This is a Visual Studio project using the ServiceStack JsonAPI client on .NET 9 
 The config.json file should be edited to provide:
 * The Hostname of the API to test against (http://localhost is default)
 * The Authentication method (API Key is the default)
-* The API Key (Demo data API Key for the user Admin is the default)
+* The API Key (v7 demo data does not ship with an API key - you should generate one for the Admin user and use that)
 * The Credentials to use for credentials authentication (Usename: Admin and Password: password is the default)
 
 If the config.json is not present, one with the default values will be generated when run.
