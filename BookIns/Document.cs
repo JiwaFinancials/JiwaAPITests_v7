@@ -10,9 +10,9 @@ using BookInDocumentDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.Documen
 using BookInDocumentTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.DocumentType;
 using BookInDto = JiwaFinancials.Jiwa.JiwaServiceModel.LandedCost.BookIns.BookIn;
 
-namespace JiwaAPITests.BookIns
+namespace JiwaAPITests_v7.BookIns
 {
-    public class Document : JiwaAPITest
+    public class Document : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

@@ -7,7 +7,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using JournalSetNoteTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.NoteType;
 
-namespace JiwaAPITests.JournalSets
+namespace JiwaAPITests_v7.JournalSets
 {
     public class NoteTypes : JournalSetsTestBase
     {

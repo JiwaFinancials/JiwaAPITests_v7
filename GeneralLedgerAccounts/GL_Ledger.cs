@@ -5,9 +5,9 @@ using ServiceStack;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.GeneralLedgerAccounts
+namespace JiwaAPITests_v7.GeneralLedgerAccounts
 {
-    public class GL_Ledger : JiwaAPITest
+    public class GL_Ledger : JiwaAPITest_v7
     {
         #region "Queries_GL_Ledger"
         [Test]

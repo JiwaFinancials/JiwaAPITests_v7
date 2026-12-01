@@ -9,9 +9,9 @@ using StockTransferDto = JiwaFinancials.Jiwa.JiwaServiceModel.StockTransfers.Sto
 using StockTransferLineDto = JiwaFinancials.Jiwa.JiwaServiceModel.StockTransfers.StockTransferLine;
 using StockTransferStatuses = JiwaFinancials.Jiwa.JiwaServiceModel.StockTransfers.Statuses;
 
-namespace JiwaAPITests.StockTransfers
+namespace JiwaAPITests_v7.StockTransfers
 {
-    public class StockTransfer : JiwaAPITest
+    public class StockTransfer : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

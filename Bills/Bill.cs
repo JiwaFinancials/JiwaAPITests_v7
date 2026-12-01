@@ -9,9 +9,9 @@ using ServiceStack;
 using JiwaFinancials.Jiwa.JiwaServiceModel.Bills;
 using JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or;
 
-namespace JiwaAPITests.Bills
+namespace JiwaAPITests_v7.Bills
 {
-    public class Bill : JiwaAPITest
+    public class Bill : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

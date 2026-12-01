@@ -13,9 +13,9 @@ using PurchaseOrderDto = JiwaFinancials.Jiwa.JiwaServiceModel.PurchaseOrders.Pur
 using ShipmentDto = JiwaFinancials.Jiwa.JiwaServiceModel.LandedCost.Shipments.Shipment;
 using ShipmentPurchaseOrderDto = JiwaFinancials.Jiwa.JiwaServiceModel.LandedCost.Shipments.ShipmentPurchaseOrderReceived;
 
-namespace JiwaAPITests.Shipments
+namespace JiwaAPITests_v7.Shipments
 {
-    public class PurchaseOrders : JiwaAPITest
+    public class PurchaseOrders : JiwaAPITest_v7
     {
         #region "{PurchaseOrders}"
         [Test]

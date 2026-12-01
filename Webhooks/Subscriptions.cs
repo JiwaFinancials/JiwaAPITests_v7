@@ -6,9 +6,9 @@ using ServiceStack;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Webhooks
+namespace JiwaAPITests_v7.Webhooks
 {
-    public class Subscriptions : JiwaAPITest
+    public class Subscriptions : JiwaAPITest_v7
     {
         #region "{Subscriptions}"
         [Test]

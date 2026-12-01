@@ -8,9 +8,9 @@ using System.Threading.Tasks;
 using HRStaffDto = JiwaFinancials.Jiwa.JiwaServiceModel.Tables.HR_Staff;
 using StaffDepartmentDto = JiwaFinancials.Jiwa.JiwaServiceModel.Staff.Configuration.StaffDepartment;
 
-namespace JiwaAPITests.Staff
+namespace JiwaAPITests_v7.Staff
 {
-    public class Department : JiwaAPITest
+    public class Department : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

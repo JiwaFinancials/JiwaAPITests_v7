@@ -11,9 +11,9 @@ using SalesQuoteDocumentDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.Doc
 using SalesQuoteDocumentTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.DocumentType;
 using SalesQuoteDto = JiwaFinancials.Jiwa.JiwaServiceModel.SalesQuotes.SalesQuote;
 
-namespace JiwaAPITests.SalesQuotes
+namespace JiwaAPITests_v7.SalesQuotes
 {
-    public class Document : JiwaAPITest
+    public class Document : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

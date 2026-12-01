@@ -10,9 +10,9 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using WorkOrderDto = JiwaFinancials.Jiwa.JiwaServiceModel.WorkOrders.WorkOrder;
 
-namespace JiwaAPITests.WorkOrders
+namespace JiwaAPITests_v7.WorkOrders
 {
-    public class WorkOrderTestBase : JiwaAPITest
+    public class WorkOrderTestBase : JiwaAPITest_v7
     {
         public async Task<WorkOrderDto> CreateWorkOrderAsync()
         {

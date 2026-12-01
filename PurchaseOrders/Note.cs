@@ -8,7 +8,7 @@ using PurchaseOrderDto = JiwaFinancials.Jiwa.JiwaServiceModel.PurchaseOrders.Pur
 using PurchaseOrderNoteDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.Note;
 using PurchaseOrderNoteTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.NoteType;
 
-namespace JiwaAPITests.PurchaseOrders
+namespace JiwaAPITests_v7.PurchaseOrders
 {
     public class Note : PurchaseOrderTestBase
     {

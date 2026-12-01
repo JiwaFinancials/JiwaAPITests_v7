@@ -12,9 +12,9 @@ using WarehouseTransferInReceiveInDto = JiwaFinancials.Jiwa.JiwaServiceModel.War
 using WarehouseTransferOutDto = JiwaFinancials.Jiwa.JiwaServiceModel.WarehouseTransfers.WarehouseTransferOut;
 using WarehouseTransferOutLineDto = JiwaFinancials.Jiwa.JiwaServiceModel.WarehouseTransfers.WarehouseTransferOutLine;
 
-namespace JiwaAPITests.WarehouseTransfersIn
+namespace JiwaAPITests_v7.WarehouseTransfersIn
 {
-    public class ReceiveIns : JiwaAPITest
+    public class ReceiveIns : JiwaAPITest_v7
     {
         private async Task<WarehouseTransferInDto> CreateWarehouseTransferInWithLineAsync()
         {

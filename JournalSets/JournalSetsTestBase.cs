@@ -7,9 +7,9 @@ using System;
 using System.Threading.Tasks;
 using JournalSetDto = JiwaFinancials.Jiwa.JiwaServiceModel.JournalSets.JournalSet;
 
-namespace JiwaAPITests.JournalSets
+namespace JiwaAPITests_v7.JournalSets
 {
-    public abstract class JournalSetsTestBase : JiwaAPITest
+    public abstract class JournalSetsTestBase : JiwaAPITest_v7
     {
         protected async Task<JournalSetDto> CreateJournalSetAsync()
         {

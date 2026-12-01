@@ -8,7 +8,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using GoodsReceivedNoteDto = JiwaFinancials.Jiwa.JiwaServiceModel.GoodsReceivedNotes.GoodsReceivedNote;
 
-namespace JiwaAPITests.GoodsReceivedNotes
+namespace JiwaAPITests_v7.GoodsReceivedNotes
 {
     public class PurchaseOrders : GoodsReceivedNotesTestBase
     {

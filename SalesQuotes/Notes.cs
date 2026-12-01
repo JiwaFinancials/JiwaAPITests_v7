@@ -11,9 +11,9 @@ using SalesQuoteDto = JiwaFinancials.Jiwa.JiwaServiceModel.SalesQuotes.SalesQuot
 using SalesQuoteNoteDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.Note;
 using SalesQuoteNoteTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.NoteType;
 
-namespace JiwaAPITests.SalesQuotes
+namespace JiwaAPITests_v7.SalesQuotes
 {
-    public class Notes : JiwaAPITest
+    public class Notes : JiwaAPITest_v7
     {
         private async Task<SalesQuoteDto> CreateSalesQuoteWithLineAsync()
         {

@@ -1,9 +1,9 @@
 using JiwaFinancials.Jiwa.JiwaServiceModel;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.KeepAlive
+namespace JiwaAPITests_v7.KeepAlive
 {
-    public class KeepAlive : JiwaAPITest
+    public class KeepAlive : JiwaAPITest_v7
     {
         #region "Core"
         [Test]

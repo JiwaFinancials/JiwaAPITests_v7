@@ -9,7 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using ServiceManagerTaskDocumentDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.Document;
 
-namespace JiwaAPITests.ServiceManager
+namespace JiwaAPITests_v7.ServiceManager
 {
     public class Documents : ServiceManagerTestBase
     {

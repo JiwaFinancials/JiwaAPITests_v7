@@ -10,9 +10,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Bills
+namespace JiwaAPITests_v7.Bills
 {
-    public class Document : JiwaAPITest
+    public class Document : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

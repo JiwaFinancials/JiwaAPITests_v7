@@ -5,9 +5,9 @@ using NUnit.Framework;
 using ServiceStack;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.PrepaidLabour
+namespace JiwaAPITests_v7.PrepaidLabour
 {
-    public class PrepaidLabourPack : JiwaAPITest
+    public class PrepaidLabourPack : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

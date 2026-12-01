@@ -4,9 +4,9 @@ using ServiceStack;
 using System;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Carriers
+namespace JiwaAPITests_v7.Carriers
 {
-    public class Carrier : JiwaAPITest
+    public class Carrier : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

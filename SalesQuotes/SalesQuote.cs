@@ -9,9 +9,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.SalesQuotes
+namespace JiwaAPITests_v7.SalesQuotes
 {
-    public class SalesQuote : JiwaAPITest
+    public class SalesQuote : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

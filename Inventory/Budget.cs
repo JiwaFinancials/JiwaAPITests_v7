@@ -3,7 +3,7 @@ using JiwaFinancials.Jiwa.JiwaServiceModel.Inventory;
 using NUnit.Framework;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Inventory
+namespace JiwaAPITests_v7.Inventory
 {
     public class Budget : InventoryTestBase
     {

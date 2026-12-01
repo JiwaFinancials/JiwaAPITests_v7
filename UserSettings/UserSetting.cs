@@ -6,9 +6,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.UserSettings
+namespace JiwaAPITests_v7.UserSettings
 {
-    public class UserSetting : JiwaAPITest
+    public class UserSetting : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

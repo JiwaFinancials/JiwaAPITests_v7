@@ -9,9 +9,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.SalesOrders
+namespace JiwaAPITests_v7.SalesOrders
 {
-    public class Line : JiwaAPITest
+    public class Line : JiwaAPITest_v7
     {
         private async Task<(JiwaFinancials.Jiwa.JiwaServiceModel.SalesOrders.SalesOrder salesOrder, InventoryItem item, Debtor debtor)> CreateSalesOrderWithLineAsync()
         {

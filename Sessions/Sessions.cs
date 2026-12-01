@@ -3,9 +3,9 @@ using NUnit.Framework;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Sessions
+namespace JiwaAPITests_v7.Sessions
 {
-    public class Sessions : JiwaAPITest
+    public class Sessions : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

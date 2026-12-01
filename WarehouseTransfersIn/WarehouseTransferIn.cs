@@ -12,9 +12,9 @@ using WarehouseTransferInDto = JiwaFinancials.Jiwa.JiwaServiceModel.WarehouseTra
 using WarehouseTransferOutDto = JiwaFinancials.Jiwa.JiwaServiceModel.WarehouseTransfers.WarehouseTransferOut;
 using WarehouseTransferOutLineDto = JiwaFinancials.Jiwa.JiwaServiceModel.WarehouseTransfers.WarehouseTransferOutLine;
 
-namespace JiwaAPITests.WarehouseTransfersIn
+namespace JiwaAPITests_v7.WarehouseTransfersIn
 {
-    public class WarehouseTransferIn : JiwaAPITest
+    public class WarehouseTransferIn : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

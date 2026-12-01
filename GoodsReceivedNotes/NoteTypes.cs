@@ -7,7 +7,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using GoodsReceivedNoteItemNoteTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.NoteType;
 
-namespace JiwaAPITests.GoodsReceivedNotes
+namespace JiwaAPITests_v7.GoodsReceivedNotes
 {
     public class NoteTypes : GoodsReceivedNotesTestBase
     {

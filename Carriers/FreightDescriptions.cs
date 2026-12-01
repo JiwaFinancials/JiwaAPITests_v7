@@ -5,9 +5,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Carriers
+namespace JiwaAPITests_v7.Carriers
 {
-    public class FreightDescriptions : JiwaAPITest
+    public class FreightDescriptions : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

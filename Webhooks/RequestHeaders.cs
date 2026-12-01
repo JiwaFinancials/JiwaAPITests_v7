@@ -7,9 +7,9 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Webhooks
+namespace JiwaAPITests_v7.Webhooks
 {
-    public class RequestHeaders : JiwaAPITest
+    public class RequestHeaders : JiwaAPITest_v7
     {
         #region "{RequestHeaders}"
         [Test]

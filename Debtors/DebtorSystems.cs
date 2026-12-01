@@ -9,9 +9,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Debtors
+namespace JiwaAPITests_v7.Debtors
 {
-    public class DebtorSystems : JiwaAPITest
+    public class DebtorSystems : JiwaAPITest_v7
     {
         #region "DebtorSystems"
         [Test]

@@ -4,9 +4,9 @@ using ServiceStack;
 using System;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.SupplierReturns
+namespace JiwaAPITests_v7.SupplierReturns
 {
-    public class Shipping : JiwaAPITest
+    public class Shipping : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

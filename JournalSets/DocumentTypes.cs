@@ -7,7 +7,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using JournalSetDocumentTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.DocumentType;
 
-namespace JiwaAPITests.JournalSets
+namespace JiwaAPITests_v7.JournalSets
 {
     public class DocumentTypes : JournalSetsTestBase
     {

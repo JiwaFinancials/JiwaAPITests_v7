@@ -7,9 +7,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Debtors
+namespace JiwaAPITests_v7.Debtors
 {
-    public class Tag : JiwaAPITest
+    public class Tag : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

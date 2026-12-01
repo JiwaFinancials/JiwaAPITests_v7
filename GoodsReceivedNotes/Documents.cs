@@ -11,7 +11,7 @@ using GoodsReceivedNoteDocumentDto = JiwaFinancials.Jiwa.JiwaServiceModel.Docume
 using GoodsReceivedNoteDocumentTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.DocumentType;
 using GoodsReceivedNoteDto = JiwaFinancials.Jiwa.JiwaServiceModel.GoodsReceivedNotes.GoodsReceivedNote;
 
-namespace JiwaAPITests.GoodsReceivedNotes
+namespace JiwaAPITests_v7.GoodsReceivedNotes
 {
     public class Documents : GoodsReceivedNotesTestBase
     {

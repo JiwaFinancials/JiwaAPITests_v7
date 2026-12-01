@@ -7,7 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using ServiceStack;
 
-namespace JiwaAPITests.WorkOrders
+namespace JiwaAPITests_v7.WorkOrders
 {
     public class WorkOrder : WorkOrderTestBase
     {

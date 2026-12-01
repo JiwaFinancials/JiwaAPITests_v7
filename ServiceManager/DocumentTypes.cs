@@ -6,9 +6,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using ServiceManagerDocumentTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.DocumentType;
 
-namespace JiwaAPITests.ServiceManager
+namespace JiwaAPITests_v7.ServiceManager
 {
-    public class DocumentTypes : JiwaAPITest
+    public class DocumentTypes : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

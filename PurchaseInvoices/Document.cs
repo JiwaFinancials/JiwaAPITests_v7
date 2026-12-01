@@ -9,7 +9,7 @@ using PurchaseInvoiceDocumentDto = JiwaFinancials.Jiwa.JiwaServiceModel.Document
 using PurchaseInvoiceDocumentTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.DocumentType;
 using PurchaseInvoiceDto = JiwaFinancials.Jiwa.JiwaServiceModel.PurchaseInvoices.PurchaseInvoice;
 
-namespace JiwaAPITests.PurchaseInvoices
+namespace JiwaAPITests_v7.PurchaseInvoices
 {
     public class Document : PurchaseInvoiceTestBase
     {

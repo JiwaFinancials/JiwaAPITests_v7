@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using PurchaseInvoiceGoodsReceivedNoteInvoicedDto = JiwaFinancials.Jiwa.JiwaServiceModel.PurchaseInvoices.PurchaseInvoiceGoodsReceivedNoteInvoiced;
 using PurchaseInvoiceDto = JiwaFinancials.Jiwa.JiwaServiceModel.PurchaseInvoices.PurchaseInvoice;
 
-namespace JiwaAPITests.PurchaseInvoices
+namespace JiwaAPITests_v7.PurchaseInvoices
 {
     public class GoodsReceivedNote : PurchaseInvoiceTestBase
     {

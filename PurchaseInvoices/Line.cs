@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using PurchaseInvoiceDto = JiwaFinancials.Jiwa.JiwaServiceModel.PurchaseInvoices.PurchaseInvoice;
 using PurchaseInvoiceLineDto = JiwaFinancials.Jiwa.JiwaServiceModel.PurchaseInvoices.PurchaseInvoiceLine;
 
-namespace JiwaAPITests.PurchaseInvoices
+namespace JiwaAPITests_v7.PurchaseInvoices
 {
     public class Line : PurchaseInvoiceTestBase
     {

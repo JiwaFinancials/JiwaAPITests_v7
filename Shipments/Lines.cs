@@ -9,9 +9,9 @@ using System.Threading.Tasks;
 using ShipmentDto = JiwaFinancials.Jiwa.JiwaServiceModel.LandedCost.Shipments.Shipment;
 using ShipmentLineDto = JiwaFinancials.Jiwa.JiwaServiceModel.LandedCost.Shipments.ShipmentLine;
 
-namespace JiwaAPITests.Shipments
+namespace JiwaAPITests_v7.Shipments
 {
-    public class Lines : JiwaAPITest
+    public class Lines : JiwaAPITest_v7
     {
         #region "{Lines}"
         [Test]

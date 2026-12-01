@@ -5,9 +5,9 @@ using ServiceStack;
 using System.Threading.Tasks;
 using TaxRateDto = JiwaFinancials.Jiwa.JiwaServiceModel.Tax.TaxRate;
 
-namespace JiwaAPITests.TaxRates
+namespace JiwaAPITests_v7.TaxRates
 {
-    public class TaxRate : JiwaAPITest
+    public class TaxRate : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

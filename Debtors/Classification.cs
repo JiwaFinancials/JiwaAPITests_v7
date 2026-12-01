@@ -8,9 +8,9 @@ using System.Text;
 using System.Threading.Tasks;
 using JiwaFinancials.Jiwa.JiwaServiceModel.Debtors.Classification;
 
-namespace JiwaAPITests.Debtors
+namespace JiwaAPITests_v7.Debtors
 {
-    public class Classification : JiwaAPITest
+    public class Classification : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

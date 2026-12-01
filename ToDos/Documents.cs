@@ -8,9 +8,9 @@ using System.Threading.Tasks;
 using ToDoDocumentDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.Document;
 using ToDoDto = JiwaFinancials.Jiwa.JiwaServiceModel.ToDos.ToDo;
 
-namespace JiwaAPITests.ToDos
+namespace JiwaAPITests_v7.ToDos
 {
-    public class Documents : JiwaAPITest
+    public class Documents : JiwaAPITest_v7
     {
         private async Task<ToDoDto> CreateToDoAsync()
         {

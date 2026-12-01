@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.PurchaseOrders
+namespace JiwaAPITests_v7.PurchaseOrders
 {
     public class Line : PurchaseOrderTestBase
     {

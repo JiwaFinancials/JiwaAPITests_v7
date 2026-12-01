@@ -8,9 +8,9 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using PurchaseOrderDto = JiwaFinancials.Jiwa.JiwaServiceModel.PurchaseOrders.PurchaseOrder;
 
-namespace JiwaAPITests.PurchaseOrders
+namespace JiwaAPITests_v7.PurchaseOrders
 {
-    public class PurchaseOrderTestBase : JiwaAPITest
+    public class PurchaseOrderTestBase : JiwaAPITest_v7
     {
         public async Task<(Creditor creditor, InventoryItem inventoryItem, PurchaseOrderDto purchaseOrder)> CreatePurchaseOrderWithLineAsync()
         {

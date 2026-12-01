@@ -3,9 +3,9 @@ using NUnit.Framework;
 using ServiceStack;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Regions
+namespace JiwaAPITests_v7.Regions
 {
-    public class Region : JiwaAPITest
+    public class Region : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

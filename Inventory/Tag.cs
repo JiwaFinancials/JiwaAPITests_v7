@@ -8,9 +8,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Inventory
+namespace JiwaAPITests_v7.Inventory
 {
-    public class Tag : JiwaAPITest
+    public class Tag : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

@@ -6,9 +6,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using WorkOrderDocumentTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.DocumentType;
 
-namespace JiwaAPITests.WorkOrders
+namespace JiwaAPITests_v7.WorkOrders
 {
-    public class DocumentType : JiwaAPITest
+    public class DocumentType : JiwaAPITest_v7
     {
         #region "WorkOrders_DocumentTypes"
         [Test]

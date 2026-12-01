@@ -3,9 +3,9 @@ using JiwaFinancials.Jiwa.JiwaServiceModel.Creditors;
 using ServiceStack;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Creditors
+namespace JiwaAPITests_v7.Creditors
 {
-    public class WarehouseAddress : JiwaAPITest
+    public class WarehouseAddress : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

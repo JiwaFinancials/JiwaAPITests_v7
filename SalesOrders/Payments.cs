@@ -11,9 +11,9 @@ using SalesOrderDto = JiwaFinancials.Jiwa.JiwaServiceModel.SalesOrders.SalesOrde
 using SalesOrderPaymentDto = JiwaFinancials.Jiwa.JiwaServiceModel.SalesOrders.SalesOrderPayment;
 using SalesOrderPaymentTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.SalesOrders.PaymentType;
 
-namespace JiwaAPITests.SalesOrders
+namespace JiwaAPITests_v7.SalesOrders
 {
-    public class Payments : JiwaAPITest
+    public class Payments : JiwaAPITest_v7
     {
         private async Task<SalesOrderDto> CreateSalesOrderWithLineAsync()
         {

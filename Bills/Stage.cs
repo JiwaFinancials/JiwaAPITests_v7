@@ -11,9 +11,9 @@ using BillInstructionDto = JiwaFinancials.Jiwa.JiwaServiceModel.Bills.BillInstru
 using BillOutputDto = JiwaFinancials.Jiwa.JiwaServiceModel.Bills.BillOutput;
 using BillStageDto = JiwaFinancials.Jiwa.JiwaServiceModel.Bills.BillStage;
 
-namespace JiwaAPITests.Bills
+namespace JiwaAPITests_v7.Bills
 {
-    public class Stage : JiwaAPITest
+    public class Stage : JiwaAPITest_v7
     {
         private async Task<InventoryItem> CreateInventoryItem(string description, decimal defaultPrice)
         {

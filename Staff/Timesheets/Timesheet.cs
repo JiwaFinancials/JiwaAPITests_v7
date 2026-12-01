@@ -8,9 +8,9 @@ using System.Threading.Tasks;
 using HRStaffDto = JiwaFinancials.Jiwa.JiwaServiceModel.Tables.HR_Staff;
 using StaffTimesheetDto = JiwaFinancials.Jiwa.JiwaServiceModel.Staff.Timesheets.Timesheet;
 
-namespace JiwaAPITests.Staff.Timesheets
+namespace JiwaAPITests_v7.Staff.Timesheets
 {
-    public class Timesheet : JiwaAPITest
+    public class Timesheet : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

@@ -7,7 +7,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using GoodsReceivedNoteDocumentTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.DocumentType;
 
-namespace JiwaAPITests.GoodsReceivedNotes
+namespace JiwaAPITests_v7.GoodsReceivedNotes
 {
     public class DocumentTypes : GoodsReceivedNotesTestBase
     {

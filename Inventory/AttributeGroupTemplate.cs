@@ -8,9 +8,9 @@ using System.Text;
 using System.Threading.Tasks;
 using JiwaFinancials.Jiwa.JiwaServiceModel.Tables;
 
-namespace JiwaAPITests.Inventory
+namespace JiwaAPITests_v7.Inventory
 {
-    public class AttributeGroupTemplate : JiwaAPITest
+    public class AttributeGroupTemplate : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

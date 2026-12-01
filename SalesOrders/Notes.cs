@@ -11,9 +11,9 @@ using SalesOrderDto = JiwaFinancials.Jiwa.JiwaServiceModel.SalesOrders.SalesOrde
 using SalesOrderNoteDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.Note;
 using SalesOrderNoteTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.NoteType;
 
-namespace JiwaAPITests.SalesOrders
+namespace JiwaAPITests_v7.SalesOrders
 {
-    public class Notes : JiwaAPITest
+    public class Notes : JiwaAPITest_v7
     {
         private async Task<SalesOrderDto> CreateSalesOrderWithLineAsync()
         {

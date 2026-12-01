@@ -8,9 +8,9 @@ using System.Text;
 using System.Threading.Tasks;
 using JiwaFinancials.Jiwa.JiwaServiceModel.Inventory.Classification;
 
-namespace JiwaAPITests.Inventory
+namespace JiwaAPITests_v7.Inventory
 {
-    public class Classification : JiwaAPITest
+    public class Classification : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

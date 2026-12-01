@@ -11,9 +11,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.CreditorPurchases
+namespace JiwaAPITests_v7.CreditorPurchases
 {
-    public class CreditorPurchase : JiwaAPITest
+    public class CreditorPurchase : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

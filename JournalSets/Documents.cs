@@ -10,7 +10,7 @@ using JournalSetDocumentDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.Doc
 using JournalSetDocumentTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.DocumentType;
 using JournalSetDto = JiwaFinancials.Jiwa.JiwaServiceModel.JournalSets.JournalSet;
 
-namespace JiwaAPITests.JournalSets
+namespace JiwaAPITests_v7.JournalSets
 {
     public class Documents : JournalSetsTestBase
     {

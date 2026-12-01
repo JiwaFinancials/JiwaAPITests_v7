@@ -6,9 +6,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using SalesOrderNoteTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.NoteType;
 
-namespace JiwaAPITests.SalesOrders
+namespace JiwaAPITests_v7.SalesOrders
 {
-    public class NoteTypes : JiwaAPITest
+    public class NoteTypes : JiwaAPITest_v7
     {
         #region "{NoteTypes}"
         [Test]

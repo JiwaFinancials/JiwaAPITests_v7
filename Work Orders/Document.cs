@@ -11,7 +11,7 @@ using WorkOrderDto = JiwaFinancials.Jiwa.JiwaServiceModel.WorkOrders.WorkOrder;
 using WorkOrderDocumentDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.Document;
 using WorkOrderDocumentTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.DocumentType;
 
-namespace JiwaAPITests.WorkOrders
+namespace JiwaAPITests_v7.WorkOrders
 {
     public class Document : WorkOrderTestBase
     {

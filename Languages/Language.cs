@@ -5,9 +5,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Languages
+namespace JiwaAPITests_v7.Languages
 {
-    public class Language : JiwaAPITest
+    public class Language : JiwaAPITest_v7
     {
         #region "Core"
         [Test]

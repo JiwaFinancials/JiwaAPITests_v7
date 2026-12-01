@@ -5,7 +5,7 @@ using NUnit.Framework;
 using ServiceStack;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.AutoQueries
+namespace JiwaAPITests_v7.AutoQueries
 {
     [Route("/Queries/SY_WebhookMessage", "GET")]
     public class AutoQuerySY_WebhookMessageRouteQuery : IReturn<QueryResponse<SY_WebhookMessage>>, IGet { }

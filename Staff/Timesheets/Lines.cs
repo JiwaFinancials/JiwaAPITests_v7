@@ -4,8 +4,8 @@ using JiwaFinancials.Jiwa.JiwaServiceModel.Tables;
 using JiwaFinancials.Jiwa.JiwaServiceModel.WorkOrders;
 using JiwaFinancials.Jiwa.JiwaServiceModel.Bills;
 using JiwaFinancials.Jiwa.JiwaServiceModel.Inventory;
-using JiwaAPITests.ServiceManager;
-using JiwaAPITests.WorkOrders;
+using JiwaAPITests_v7.ServiceManager;
+using JiwaAPITests_v7.WorkOrders;
 using NUnit.Framework;
 using ServiceStack;
 using System;
@@ -19,7 +19,7 @@ using StaffTimesheetLineDto = JiwaFinancials.Jiwa.JiwaServiceModel.Staff.Timeshe
 using StaffTimesheetWorkOrderStageDto = JiwaFinancials.Jiwa.JiwaServiceModel.Staff.Timesheets.TimesheetWorkOrderStage;
 using WorkOrderDto = JiwaFinancials.Jiwa.JiwaServiceModel.WorkOrders.WorkOrder;
 
-namespace JiwaAPITests.Staff.Timesheets
+namespace JiwaAPITests_v7.Staff.Timesheets
 {
     public class Lines : ServiceManagerTestBase
     {

@@ -6,9 +6,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using TimesheetDocumentTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.DocumentType;
 
-namespace JiwaAPITests.Staff
+namespace JiwaAPITests_v7.Staff
 {
-    public class DocumentType : JiwaAPITest
+    public class DocumentType : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

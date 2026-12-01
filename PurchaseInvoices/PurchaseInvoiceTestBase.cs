@@ -11,9 +11,9 @@ using GoodsReceivedNoteDto = JiwaFinancials.Jiwa.JiwaServiceModel.GoodsReceivedN
 using PurchaseInvoiceDto = JiwaFinancials.Jiwa.JiwaServiceModel.PurchaseInvoices.PurchaseInvoice;
 using PurchaseOrderDto = JiwaFinancials.Jiwa.JiwaServiceModel.PurchaseOrders.PurchaseOrder;
 
-namespace JiwaAPITests.PurchaseInvoices
+namespace JiwaAPITests_v7.PurchaseInvoices
 {
-    public abstract class PurchaseInvoiceTestBase : JiwaAPITest
+    public abstract class PurchaseInvoiceTestBase : JiwaAPITest_v7
     {
         protected async Task<(Creditor creditor, InventoryItem inventoryItem, PurchaseOrderDto purchaseOrder, GoodsReceivedNoteDto goodsReceivedNote)> CreateGoodsReceivedNoteWithDependenciesAsync()
         {

@@ -4,9 +4,9 @@ using NUnit.Framework;
 using ServiceStack;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Webhooks
+namespace JiwaAPITests_v7.Webhooks
 {
-    public class Subscriber : JiwaAPITest
+    public class Subscriber : JiwaAPITest_v7
     {
         #region "{Subscriber}"
         [Test]

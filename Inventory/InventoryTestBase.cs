@@ -4,9 +4,9 @@ using NUnit.Framework;
 using System.Reflection;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Inventory
+namespace JiwaAPITests_v7.Inventory
 {
-    public abstract class InventoryTestBase : JiwaAPITest
+    public abstract class InventoryTestBase : JiwaAPITest_v7
     {
         protected async Task<InventoryItem> CreateInventoryItemAsync(string? description = null)
         {

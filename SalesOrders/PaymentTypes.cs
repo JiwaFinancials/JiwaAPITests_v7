@@ -6,9 +6,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using SalesOrderPaymentTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.SalesOrders.PaymentType;
 
-namespace JiwaAPITests.SalesOrders
+namespace JiwaAPITests_v7.SalesOrders
 {
-    public class PaymentTypes : JiwaAPITest
+    public class PaymentTypes : JiwaAPITest_v7
     {
         #region "{PaymentTypes}"
         [Test]

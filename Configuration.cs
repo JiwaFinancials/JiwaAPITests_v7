@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests
+namespace JiwaAPITests_v7
 {
     public static class Configuration
     {

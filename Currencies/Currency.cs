@@ -3,9 +3,9 @@ using JiwaFinancials.Jiwa.JiwaServiceModel.Currencies;
 using ServiceStack;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Currencies
+namespace JiwaAPITests_v7.Currencies
 {
-    public class Currency : JiwaAPITest
+    public class Currency : JiwaAPITest_v7
     {
         #region "Core"
         [Test]

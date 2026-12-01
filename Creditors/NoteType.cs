@@ -5,9 +5,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Creditors
+namespace JiwaAPITests_v7.Creditors
 {
-    public class NoteType : JiwaAPITest
+    public class NoteType : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

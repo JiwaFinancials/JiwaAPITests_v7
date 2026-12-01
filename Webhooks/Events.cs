@@ -4,9 +4,9 @@ using ServiceStack;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Webhooks
+namespace JiwaAPITests_v7.Webhooks
 {
-    public class Events : JiwaAPITest
+    public class Events : JiwaAPITest_v7
     {
         #region "{Events}"
         [Test]

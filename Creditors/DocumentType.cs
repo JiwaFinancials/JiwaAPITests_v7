@@ -7,9 +7,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Creditors
+namespace JiwaAPITests_v7.Creditors
 {
-    public class DocumentType : JiwaAPITest
+    public class DocumentType : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

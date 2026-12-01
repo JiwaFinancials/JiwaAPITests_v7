@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 using WorkOrderDto = JiwaFinancials.Jiwa.JiwaServiceModel.WorkOrders.WorkOrder;
 using WorkOrderOutputDto = JiwaFinancials.Jiwa.JiwaServiceModel.WorkOrders.WorkOrderOutput;
 
-namespace JiwaAPITests.WorkOrders
+namespace JiwaAPITests_v7.WorkOrders
 {
     public class Output : WorkOrderTestBase
     {

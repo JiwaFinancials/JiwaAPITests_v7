@@ -5,9 +5,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using WorkOrderStatusDto = JiwaFinancials.Jiwa.JiwaServiceModel.WorkOrders.WorkOrderStatus;
 
-namespace JiwaAPITests.WorkOrders
+namespace JiwaAPITests_v7.WorkOrders
 {
-    public class Status : JiwaAPITest
+    public class Status : JiwaAPITest_v7
     {
         #region "WorkOrders_Statuses"
         [Test]

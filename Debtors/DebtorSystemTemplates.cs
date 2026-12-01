@@ -5,9 +5,9 @@ using ServiceStack;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace JiwaAPITests.Debtors
+namespace JiwaAPITests_v7.Debtors
 {
-    public class DebtorSystemTemplates : JiwaAPITest
+    public class DebtorSystemTemplates : JiwaAPITest_v7
     {
         #region "DebtorSystemTemplates_Core"
         [Test]

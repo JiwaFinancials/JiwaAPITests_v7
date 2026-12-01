@@ -9,7 +9,7 @@ using JournalSetDto = JiwaFinancials.Jiwa.JiwaServiceModel.JournalSets.JournalSe
 using JournalSetNoteDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.Note;
 using JournalSetNoteTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.NoteType;
 
-namespace JiwaAPITests.JournalSets
+namespace JiwaAPITests_v7.JournalSets
 {
     public class Notes : JournalSetsTestBase
     {

@@ -11,9 +11,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using SalesOrderDto = JiwaFinancials.Jiwa.JiwaServiceModel.SalesOrders.SalesOrder;
 
-namespace JiwaAPITests.SalesOrders
+namespace JiwaAPITests_v7.SalesOrders
 {
-    public class LineDetails : JiwaAPITest
+    public class LineDetails : JiwaAPITest_v7
     {
         private async Task<(SalesOrderDto salesOrder, string serialNo)> CreatePickableSalesOrderAsync()
         {

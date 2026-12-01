@@ -10,9 +10,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.CreditorPurchases
+namespace JiwaAPITests_v7.CreditorPurchases
 {
-    public class Note : JiwaAPITest
+    public class Note : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

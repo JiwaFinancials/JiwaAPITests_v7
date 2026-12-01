@@ -10,9 +10,9 @@ using System.Threading.Tasks;
 using SalesQuoteDto = JiwaFinancials.Jiwa.JiwaServiceModel.SalesQuotes.SalesQuote;
 using SalesQuoteHistoryDto = JiwaFinancials.Jiwa.JiwaServiceModel.SalesQuotes.SalesQuoteHistory;
 
-namespace JiwaAPITests.SalesQuotes
+namespace JiwaAPITests_v7.SalesQuotes
 {
-    public class History : JiwaAPITest
+    public class History : JiwaAPITest_v7
     {
         private async Task<SalesQuoteDto> CreateSalesQuoteWithLineAsync()
         {

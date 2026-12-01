@@ -9,9 +9,9 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using GoodsReceivedNoteDto = JiwaFinancials.Jiwa.JiwaServiceModel.GoodsReceivedNotes.GoodsReceivedNote;
 
-namespace JiwaAPITests.GoodsReceivedNotes
+namespace JiwaAPITests_v7.GoodsReceivedNotes
 {
-    public abstract class GoodsReceivedNotesTestBase : JiwaAPITest
+    public abstract class GoodsReceivedNotesTestBase : JiwaAPITest_v7
     {
         protected async Task<GoodsReceivedNoteDto> CreateGoodsReceivedNoteAsync(Creditor creditor)
         {

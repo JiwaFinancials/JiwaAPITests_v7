@@ -4,9 +4,9 @@ using ServiceStack;
 using System.Threading.Tasks;
 using ToDoDto = JiwaFinancials.Jiwa.JiwaServiceModel.ToDos.ToDo;
 
-namespace JiwaAPITests.ToDos
+namespace JiwaAPITests_v7.ToDos
 {
-    public class ToDo : JiwaAPITest
+    public class ToDo : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

@@ -6,9 +6,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using InventoryDocumentTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.DocumentType;
 
-namespace JiwaAPITests.Inventory
+namespace JiwaAPITests_v7.Inventory
 {
-    public class DocumentType : JiwaAPITest
+    public class DocumentType : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

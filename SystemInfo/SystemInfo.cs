@@ -3,9 +3,9 @@ using NUnit.Framework;
 using System;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.SystemInfo
+namespace JiwaAPITests_v7.SystemInfo
 {
-    public class SystemInfo : JiwaAPITest
+    public class SystemInfo : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

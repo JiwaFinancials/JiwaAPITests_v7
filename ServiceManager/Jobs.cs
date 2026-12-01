@@ -4,7 +4,7 @@ using NUnit.Framework;
 using ServiceStack;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.ServiceManager
+namespace JiwaAPITests_v7.ServiceManager
 {
     public class Jobs : ServiceManagerTestBase
     {

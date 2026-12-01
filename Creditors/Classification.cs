@@ -8,9 +8,9 @@ using System.Text;
 using System.Threading.Tasks;
 using NUnit.Framework;
 
-namespace JiwaAPITests.Creditors
+namespace JiwaAPITests_v7.Creditors
 {
-    public class Classification : JiwaAPITest
+    public class Classification : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

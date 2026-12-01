@@ -12,9 +12,9 @@ using StaffTimesheetDto = JiwaFinancials.Jiwa.JiwaServiceModel.Staff.Timesheets.
 using TimesheetDocumentDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.Document;
 using TimesheetDocumentTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.DocumentType;
 
-namespace JiwaAPITests.Staff
+namespace JiwaAPITests_v7.Staff
 {
-    public class Document : JiwaAPITest
+    public class Document : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

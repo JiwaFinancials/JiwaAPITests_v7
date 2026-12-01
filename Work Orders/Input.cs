@@ -8,7 +8,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using WorkOrderDto = JiwaFinancials.Jiwa.JiwaServiceModel.WorkOrders.WorkOrder;
 
-namespace JiwaAPITests.WorkOrders
+namespace JiwaAPITests_v7.WorkOrders
 {
     public class Input : WorkOrderTestBase
     {

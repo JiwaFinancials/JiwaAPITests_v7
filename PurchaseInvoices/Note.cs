@@ -8,7 +8,7 @@ using PurchaseInvoiceDto = JiwaFinancials.Jiwa.JiwaServiceModel.PurchaseInvoices
 using PurchaseInvoiceNoteDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.Note;
 using PurchaseInvoiceNoteTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.NoteType;
 
-namespace JiwaAPITests.PurchaseInvoices
+namespace JiwaAPITests_v7.PurchaseInvoices
 {
     public class Note : PurchaseInvoiceTestBase
     {

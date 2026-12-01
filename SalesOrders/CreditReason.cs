@@ -6,9 +6,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using SalesOrderCreditReasonDto = JiwaFinancials.Jiwa.JiwaServiceModel.SalesOrders.CreditReason;
 
-namespace JiwaAPITests.SalesOrders
+namespace JiwaAPITests_v7.SalesOrders
 {
-    public class CreditReason : JiwaAPITest
+    public class CreditReason : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

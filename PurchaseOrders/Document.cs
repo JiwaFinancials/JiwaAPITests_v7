@@ -9,7 +9,7 @@ using PurchaseOrderDocumentDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.
 using PurchaseOrderDocumentTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.DocumentType;
 using PurchaseOrderDto = JiwaFinancials.Jiwa.JiwaServiceModel.PurchaseOrders.PurchaseOrder;
 
-namespace JiwaAPITests.PurchaseOrders
+namespace JiwaAPITests_v7.PurchaseOrders
 {
     public class Document : PurchaseOrderTestBase
     {

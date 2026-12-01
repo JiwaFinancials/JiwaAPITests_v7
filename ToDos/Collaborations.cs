@@ -8,9 +8,9 @@ using System.Threading.Tasks;
 using CollaborationDto = JiwaFinancials.Jiwa.JiwaServiceModel.ToDos.Collaboration;
 using ToDoDto = JiwaFinancials.Jiwa.JiwaServiceModel.ToDos.ToDo;
 
-namespace JiwaAPITests.ToDos
+namespace JiwaAPITests_v7.ToDos
 {
-    public class Collaborations : JiwaAPITest
+    public class Collaborations : JiwaAPITest_v7
     {
         private async Task<ToDoDto> CreateToDoAsync()
         {

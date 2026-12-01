@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 using WorkOrderDto = JiwaFinancials.Jiwa.JiwaServiceModel.WorkOrders.WorkOrder;
 using WorkOrderStatusDto = JiwaFinancials.Jiwa.JiwaServiceModel.WorkOrders.WorkOrderStatus;
 
-namespace JiwaAPITests.WorkOrders
+namespace JiwaAPITests_v7.WorkOrders
 {
     public class Reversal : WorkOrderTestBase
     {

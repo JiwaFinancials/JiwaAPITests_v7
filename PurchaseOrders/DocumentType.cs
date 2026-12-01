@@ -6,7 +6,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using PurchaseOrderDocumentTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.DocumentType;
 
-namespace JiwaAPITests.PurchaseOrders
+namespace JiwaAPITests_v7.PurchaseOrders
 {
     public class DocumentType : PurchaseOrderTestBase
     {

@@ -6,7 +6,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using PurchaseOrderNoteTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.NoteType;
 
-namespace JiwaAPITests.PurchaseOrders
+namespace JiwaAPITests_v7.PurchaseOrders
 {
     public class NoteType : PurchaseOrderTestBase
     {

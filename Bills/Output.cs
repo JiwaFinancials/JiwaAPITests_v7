@@ -6,9 +6,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Bills
+namespace JiwaAPITests_v7.Bills
 {
-    public class Output : JiwaAPITest
+    public class Output : JiwaAPITest_v7
     {
         #region "Outputs"
         [Test]

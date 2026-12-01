@@ -2,9 +2,9 @@ using JiwaFinancials.Jiwa.JiwaServiceModel;
 using NUnit.Framework;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Services
+namespace JiwaAPITests_v7.Services
 {
-    public class Services : JiwaAPITest
+    public class Services : JiwaAPITest_v7
     {
         #region "{Main}"
         // Commented out because running this test will stop the API service, which mens subsequent tests will fail. Uncomment and run this test only when you want to stop the API service.

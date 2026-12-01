@@ -10,9 +10,9 @@ using WarehouseTransferOutDto = JiwaFinancials.Jiwa.JiwaServiceModel.WarehouseTr
 using WarehouseTransferOutLineDto = JiwaFinancials.Jiwa.JiwaServiceModel.WarehouseTransfers.WarehouseTransferOutLine;
 using WarehouseTransferOutReceiveInDto = JiwaFinancials.Jiwa.JiwaServiceModel.WarehouseTransfers.WarehouseTransferOutReceiveIn;
 
-namespace JiwaAPITests.WarehouseTransfersOut
+namespace JiwaAPITests_v7.WarehouseTransfersOut
 {
-    public class ReceiveIns : JiwaAPITest
+    public class ReceiveIns : JiwaAPITest_v7
     {
         #region "{ReceiveIns}"
         [Test]

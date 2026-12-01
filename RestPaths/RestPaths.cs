@@ -3,9 +3,9 @@ using NUnit.Framework;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.RestPaths
+namespace JiwaAPITests_v7.RestPaths
 {
-    public class RestPaths : JiwaAPITest
+    public class RestPaths : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

@@ -10,7 +10,7 @@ using GoodsReceivedNoteDto = JiwaFinancials.Jiwa.JiwaServiceModel.GoodsReceivedN
 using GoodsReceivedNoteItemNoteDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.Note;
 using GoodsReceivedNoteItemNoteTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.NoteType;
 
-namespace JiwaAPITests.GoodsReceivedNotes
+namespace JiwaAPITests_v7.GoodsReceivedNotes
 {
     public class Notes : GoodsReceivedNotesTestBase
     {

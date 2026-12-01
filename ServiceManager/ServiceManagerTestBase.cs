@@ -13,9 +13,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.ServiceManager
+namespace JiwaAPITests_v7.ServiceManager
 {
-    public class ServiceManagerTestBase : JiwaAPITest
+    public class ServiceManagerTestBase : JiwaAPITest_v7
     {
         protected async Task<Debtor> CreateDebtorAsync()
         {

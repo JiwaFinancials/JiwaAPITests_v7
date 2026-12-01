@@ -6,9 +6,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Currencies
+namespace JiwaAPITests_v7.Currencies
 {
-    public class Rates : JiwaAPITest
+    public class Rates : JiwaAPITest_v7
     {
         private async Task<JiwaFinancials.Jiwa.JiwaServiceModel.Currencies.Currency> CreateCurrency()
         {

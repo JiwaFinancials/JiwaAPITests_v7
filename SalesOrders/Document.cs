@@ -11,9 +11,9 @@ using SalesOrderDocumentDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.Doc
 using SalesOrderDocumentTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.DocumentType;
 using SalesOrderDto = JiwaFinancials.Jiwa.JiwaServiceModel.SalesOrders.SalesOrder;
 
-namespace JiwaAPITests.SalesOrders
+namespace JiwaAPITests_v7.SalesOrders
 {
-    public class Document : JiwaAPITest
+    public class Document : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

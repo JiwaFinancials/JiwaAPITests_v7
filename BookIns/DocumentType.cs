@@ -7,9 +7,9 @@ using System.Text;
 using System.Threading.Tasks;
 using BookInDocumentTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.DocumentType;
 
-namespace JiwaAPITests.BookIns
+namespace JiwaAPITests_v7.BookIns
 {
-    public class DocumentType : JiwaAPITest
+    public class DocumentType : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

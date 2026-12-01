@@ -8,9 +8,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using BookInDto = JiwaFinancials.Jiwa.JiwaServiceModel.LandedCost.BookIns.BookIn;
 
-namespace JiwaAPITests.BookIns
+namespace JiwaAPITests_v7.BookIns
 {
-    public class BookIn : JiwaAPITest
+    public class BookIn : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

@@ -10,9 +10,9 @@ using BookInNoteDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.Note;
 using BookInNoteTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.NoteType;
 using BookInDto = JiwaFinancials.Jiwa.JiwaServiceModel.LandedCost.BookIns.BookIn;
 
-namespace JiwaAPITests.BookIns
+namespace JiwaAPITests_v7.BookIns
 {
-    public class Note : JiwaAPITest
+    public class Note : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

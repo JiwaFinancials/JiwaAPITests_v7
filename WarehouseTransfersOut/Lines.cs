@@ -12,9 +12,9 @@ using System.Threading.Tasks;
 using WarehouseTransferOutDto = JiwaFinancials.Jiwa.JiwaServiceModel.WarehouseTransfers.WarehouseTransferOut;
 using WarehouseTransferOutLineDto = JiwaFinancials.Jiwa.JiwaServiceModel.WarehouseTransfers.WarehouseTransferOutLine;
 
-namespace JiwaAPITests.WarehouseTransfersOut
+namespace JiwaAPITests_v7.WarehouseTransfersOut
 {
-    public class Lines : JiwaAPITest
+    public class Lines : JiwaAPITest_v7
     {
         [Test]
         public async Task WarehouseTransferOutLines_DeleteInlineLine()

@@ -4,9 +4,9 @@ using ServiceStack;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Inventory
+namespace JiwaAPITests_v7.Inventory
 {
-    public class WebStoreCategory : JiwaAPITest
+    public class WebStoreCategory : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

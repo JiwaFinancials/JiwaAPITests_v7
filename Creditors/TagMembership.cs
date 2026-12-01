@@ -4,9 +4,9 @@ using ServiceStack;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Creditors
+namespace JiwaAPITests_v7.Creditors
 {
-    public class TagMembership : JiwaAPITest
+    public class TagMembership : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

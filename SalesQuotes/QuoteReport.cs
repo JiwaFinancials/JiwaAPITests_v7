@@ -8,9 +8,9 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using SalesQuoteDto = JiwaFinancials.Jiwa.JiwaServiceModel.SalesQuotes.SalesQuote;
 
-namespace JiwaAPITests.SalesQuotes
+namespace JiwaAPITests_v7.SalesQuotes
 {
-    public class QuoteReport : JiwaAPITest
+    public class QuoteReport : JiwaAPITest_v7
     {
         private async Task<SalesQuoteDto> CreateSalesQuoteWithLineAsync()
         {

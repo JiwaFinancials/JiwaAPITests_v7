@@ -7,9 +7,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace JiwaAPITests.EmailMessages
+namespace JiwaAPITests_v7.EmailMessages
 {
-    public class EmailMessage : JiwaAPITest
+    public class EmailMessage : JiwaAPITest_v7
     {
         #region "EmailMessages_Core"
         [Test]

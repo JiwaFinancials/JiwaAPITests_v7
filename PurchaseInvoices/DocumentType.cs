@@ -6,7 +6,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using PurchaseInvoiceDocumentTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.DocumentType;
 
-namespace JiwaAPITests.PurchaseInvoices
+namespace JiwaAPITests_v7.PurchaseInvoices
 {
     public class DocumentType : PurchaseInvoiceTestBase
     {

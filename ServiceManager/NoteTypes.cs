@@ -6,9 +6,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using ServiceManagerTaskNoteTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.NoteType;
 
-namespace JiwaAPITests.ServiceManager
+namespace JiwaAPITests_v7.ServiceManager
 {
-    public class NoteTypes : JiwaAPITest
+    public class NoteTypes : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

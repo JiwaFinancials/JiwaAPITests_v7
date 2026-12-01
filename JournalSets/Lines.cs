@@ -9,7 +9,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using JournalSetDto = JiwaFinancials.Jiwa.JiwaServiceModel.JournalSets.JournalSet;
 
-namespace JiwaAPITests.JournalSets
+namespace JiwaAPITests_v7.JournalSets
 {
     public class Lines : JournalSetsTestBase
     {

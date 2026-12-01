@@ -6,7 +6,7 @@ using ServiceStack.Web;
 using System;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Inventory
+namespace JiwaAPITests_v7.Inventory
 {
     public class Picture : InventoryTestBase
     {

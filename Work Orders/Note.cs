@@ -9,7 +9,7 @@ using WorkOrderDto = JiwaFinancials.Jiwa.JiwaServiceModel.WorkOrders.WorkOrder;
 using WorkOrderNoteDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.Note;
 using WorkOrderNoteTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.NoteType;
 
-namespace JiwaAPITests.WorkOrders
+namespace JiwaAPITests_v7.WorkOrders
 {
     public class Note : WorkOrderTestBase
     {

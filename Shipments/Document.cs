@@ -9,9 +9,9 @@ using ShipmentDocumentDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.Docum
 using ShipmentDocumentTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Documents.DocumentType;
 using ShipmentDto = JiwaFinancials.Jiwa.JiwaServiceModel.LandedCost.Shipments.Shipment;
 
-namespace JiwaAPITests.Shipments
+namespace JiwaAPITests_v7.Shipments
 {
-    public class Document : JiwaAPITest
+    public class Document : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

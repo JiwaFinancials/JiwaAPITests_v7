@@ -11,7 +11,7 @@ using NUnit.Framework;
 using JiwaFinancials.Jiwa.JiwaServiceModel.Inventory;
 using ServiceStack;
 
-namespace JiwaAPITests.Inventory
+namespace JiwaAPITests_v7.Inventory
 {
     public class Item : InventoryTestBase
     {

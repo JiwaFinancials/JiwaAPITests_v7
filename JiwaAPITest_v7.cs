@@ -13,11 +13,11 @@ using NUnit.Framework;
 using ServiceStack;
 using ServiceStack.Text;
 
-namespace JiwaAPITests
+namespace JiwaAPITests_v7
 {
     // This is a base class our tests inherit from, to reduce some boiler plate code.    
     [TestFixture]    
-    public class JiwaAPITest
+    public class JiwaAPITest_v7
     {
         private Random random;
 

@@ -4,9 +4,9 @@ using NUnit.Framework;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.LogicalWarehouses
+namespace JiwaAPITests_v7.LogicalWarehouses
 {
-    public class LogicalWarehouse : JiwaAPITest
+    public class LogicalWarehouse : JiwaAPITest_v7
     {
         #region "LogicalWarehouses_Current"
         [Test]

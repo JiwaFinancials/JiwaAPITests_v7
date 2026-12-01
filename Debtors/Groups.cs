@@ -6,9 +6,9 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Debtors
+namespace JiwaAPITests_v7.Debtors
 {
-    public class Groups : JiwaAPITest
+    public class Groups : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

@@ -7,9 +7,9 @@ using System.Text;
 using System.Threading.Tasks;
 using BookInNoteTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.NoteType;
 
-namespace JiwaAPITests.BookIns
+namespace JiwaAPITests_v7.BookIns
 {
-    public class NoteType : JiwaAPITest
+    public class NoteType : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

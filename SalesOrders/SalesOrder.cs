@@ -12,9 +12,9 @@ using ServiceStack;
 using JiwaFinancials.Jiwa.JiwaServiceModel.Debtors;
 using JiwaFinancials.Jiwa.JiwaServiceModel.StockTransfers;
 
-namespace JiwaAPITests.SalesOrders
+namespace JiwaAPITests_v7.SalesOrders
 {
-    public class SalesOrder : JiwaAPITest
+    public class SalesOrder : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]       

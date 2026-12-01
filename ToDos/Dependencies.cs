@@ -7,9 +7,9 @@ using System.Threading.Tasks;
 using DependencyDto = JiwaFinancials.Jiwa.JiwaServiceModel.ToDos.Dependency;
 using ToDoDto = JiwaFinancials.Jiwa.JiwaServiceModel.ToDos.ToDo;
 
-namespace JiwaAPITests.ToDos
+namespace JiwaAPITests_v7.ToDos
 {
-    public class Dependencies : JiwaAPITest
+    public class Dependencies : JiwaAPITest_v7
     {
         private async Task<ToDoDto> CreateToDoAsync(string subjectSuffix)
         {

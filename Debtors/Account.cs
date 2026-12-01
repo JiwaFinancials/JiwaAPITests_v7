@@ -15,9 +15,9 @@ using System.Text;
 using System.Threading.Tasks;
 using static ServiceStack.Diagnostics.Events;
 
-namespace JiwaAPITests.Debtors
+namespace JiwaAPITests_v7.Debtors
 {
-    public class Account : JiwaAPITest
+    public class Account : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

@@ -11,7 +11,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using PurchaseOrderDto = JiwaFinancials.Jiwa.JiwaServiceModel.PurchaseOrders.PurchaseOrder;
 
-namespace JiwaAPITests.PurchaseOrders
+namespace JiwaAPITests_v7.PurchaseOrders
 {
     public class PurchaseOrder : PurchaseOrderTestBase
     {

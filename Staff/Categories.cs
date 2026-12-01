@@ -10,9 +10,9 @@ using HRStaffDto = JiwaFinancials.Jiwa.JiwaServiceModel.Tables.HR_Staff;
 using StaffDepartmentCategoryDto = JiwaFinancials.Jiwa.JiwaServiceModel.Staff.Configuration.StaffDepartmentCategory;
 using StaffDepartmentDto = JiwaFinancials.Jiwa.JiwaServiceModel.Staff.Configuration.StaffDepartment;
 
-namespace JiwaAPITests.Staff
+namespace JiwaAPITests_v7.Staff
 {
-    public class Categories : JiwaAPITest
+    public class Categories : JiwaAPITest_v7
     {
         #region "{Main}"
         [Test]

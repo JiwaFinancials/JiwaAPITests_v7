@@ -6,9 +6,9 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.Shipments
+namespace JiwaAPITests_v7.Shipments
 {
-    public class DocumentTypes : JiwaAPITest
+    public class DocumentTypes : JiwaAPITest_v7
     {
         #region "{DocumentTypes}"
         [Test]

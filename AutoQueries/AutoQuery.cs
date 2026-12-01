@@ -4,12 +4,12 @@ using NUnit.Framework;
 using ServiceStack;
 using System.Threading.Tasks;
 
-namespace JiwaAPITests.AutoQueries
+namespace JiwaAPITests_v7.AutoQueries
 {
     [Route("/Queries/v_Jiwa_CreditorPurchases", "GET")]
     public class AutoQueryv_Jiwa_CreditorPurchasesRouteQuery : IReturn<QueryResponse<v_Jiwa_CreditorPurchases>>, IGet { }
 
-    public partial class AutoQuery : JiwaAPITest
+    public partial class AutoQuery : JiwaAPITest_v7
     {
         #region "/Queries/BackOrderList"
         [Test]

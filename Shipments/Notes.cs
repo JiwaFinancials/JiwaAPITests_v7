@@ -9,9 +9,9 @@ using ShipmentDto = JiwaFinancials.Jiwa.JiwaServiceModel.LandedCost.Shipments.Sh
 using ShipmentNoteDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.Note;
 using ShipmentNoteTypeDto = JiwaFinancials.Jiwa.JiwaServiceModel.Notes.NoteType;
 
-namespace JiwaAPITests.Shipments
+namespace JiwaAPITests_v7.Shipments
 {
-    public class Notes : JiwaAPITest
+    public class Notes : JiwaAPITest_v7
     {
         #region "{Notes}"
         [Test]
