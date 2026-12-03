@@ -2,7 +2,7 @@
   "Hostname": "http://localhost",
   "UseAPIKeyAuth": true,
   "TimeoutSeconds": 300,
-  "APIKey": "fUbf4URTBrGEAemFsO-0KZx28ZEhM7Bq-oKanVGKkFw",
+  "APIKey": "",
   "Credentials_Username": "Admin",
   "Credentials_Password": "password"
 }
