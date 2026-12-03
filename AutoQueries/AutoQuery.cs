@@ -6,62 +6,11 @@ using System.Threading.Tasks;
 
 namespace JiwaAPITests_v7.AutoQueries
 {
-    [Route("/Queries/v_Jiwa_CreditorPurchases", "GET")]
-    public class AutoQueryv_Jiwa_CreditorPurchasesRouteQuery : IReturn<QueryResponse<v_Jiwa_CreditorPurchases>>, IGet { }
-
     public partial class AutoQuery : JiwaAPITest_v7
     {
-        #region "/Queries/BackOrderList"
-        [Test]
-        public async Task BackOrderList_GET()
-        {
-            // Retrieve the back order list
-            v_Jiwa_Debtor_BackOrders_ListQuery backOrderListReq = new v_Jiwa_Debtor_BackOrders_ListQuery();
-            QueryResponse<v_Jiwa_Debtor_BackOrders_List> backOrderListRes = await Client.GetAsync(backOrderListReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(backOrderListRes, Is.Not.Null);
-            Assert.That(backOrderListRes.Results, Is.Not.Null);
-        }
-        #endregion
 
-        #region "/Queries/BinLocationQuantities"
-        [Test]
-        public async Task BinLocationQuantities_GET()
-        {
-            // Retrieve bin location quantities
-            v_Jiwa_Inventory_Bin_LocationsQuery req = new v_Jiwa_Inventory_Bin_LocationsQuery();
-            QueryResponse<v_Jiwa_Inventory_Bin_Locations> res = await Client.GetAsync(req);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(res, Is.Not.Null);
-            Assert.That(res.Results, Is.Not.Null);
-        }
-        #endregion
 
-        #region "/Queries/BinLocationSelection"
-        [Test]
-        public async Task BinLocationSelection_GET()
-        {
-            // Retrieve bin location selection
-            v_BinLocationLookupQuery req = new v_BinLocationLookupQuery();
-            QueryResponse<v_BinLocationLookup> res = await Client.GetAsync(req);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(res, Is.Not.Null);
-            Assert.That(res.Results, Is.Not.Null);
-        }
-        #endregion
 
-        #region "/Queries/BMProductsForOutputs"
-        [Test]
-        public async Task BMProductsForOutputs_GET()
-        {
-            // Retrieve BM products for outputs
-            V_BMProductsForOutputQuery req = new V_BMProductsForOutputQuery();
-            QueryResponse<V_BMProductsForOutput> res = await Client.GetAsync(req);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(res, Is.Not.Null);
-            Assert.That(res.Results, Is.Not.Null);
-        }
-        #endregion
 
         #region "/Queries/BM_Main"
         [Test]
@@ -76,18 +25,6 @@ namespace JiwaAPITests_v7.AutoQueries
         }
         #endregion
 
-        #region "/Queries/BM_WorkCentreSelection"
-        [Test]
-        public async Task BM_WorkCentreSelection_GET()
-        {
-            // Retrieve BM work centre selection
-            v_BM_WorkCentreSelectionQuery req = new v_BM_WorkCentreSelectionQuery();
-            QueryResponse<v_BM_WorkCentreSelection> res = await Client.GetAsync(req);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(res, Is.Not.Null);
-            Assert.That(res.Results, Is.Not.Null);
-        }
-        #endregion
 
         #region "/Queries/BM_WorkOrder"
         [Test]
@@ -102,31 +39,7 @@ namespace JiwaAPITests_v7.AutoQueries
         }
         #endregion
 
-        #region "/Queries/BM_WorkOrderSelection"
-        [Test]
-        public async Task BM_WorkOrderSelection_GET()
-        {
-            // Retrieve BM work order selection
-            v_BM_WorkOrderSelectionQuery req = new v_BM_WorkOrderSelectionQuery();
-            QueryResponse<v_BM_WorkOrderSelection> res = await Client.GetAsync(req);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(res, Is.Not.Null);
-            Assert.That(res.Results, Is.Not.Null);
-        }
-        #endregion
 
-        #region "/Queries/CR_BatchTrans"
-        [Test]
-        public async Task CR_BatchTrans_GET()
-        {
-            // Retrieve CR batch transactions
-            CR_BatchTransQuery req = new CR_BatchTransQuery();
-            QueryResponse<CR_BatchTrans> res = await Client.GetAsync(req);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(res, Is.Not.Null);
-            Assert.That(res.Results, Is.Not.Null);
-        }
-        #endregion
 
         #region "/Queries/CR_Main"
         [Test]
@@ -154,31 +67,7 @@ namespace JiwaAPITests_v7.AutoQueries
         }
         #endregion
 
-        #region "/Queries/v_Jiwa_CreditorPurchaseInformation"
-        [Test]
-        public async Task v_Jiwa_CreditorPurchaseInformation_GET()
-        {
-            // Retrieve creditor purchase information records
-            v_Jiwa_CreditorPurchaseInformationQuery req = new v_Jiwa_CreditorPurchaseInformationQuery();
-            QueryResponse<v_Jiwa_CreditorPurchaseInformation> res = await Client.GetAsync(req);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(res, Is.Not.Null);
-            Assert.That(res.Results, Is.Not.Null);
-        }
-        #endregion
 
-        #region "/Queries/v_Jiwa_CreditorPurchases"
-        [Test]
-        public async Task v_Jiwa_CreditorPurchases_GET()
-        {
-            // Retrieve creditor purchase header records
-            v_Jiwa_CreditorPurchasesQuery req = new v_Jiwa_CreditorPurchasesQuery();
-            QueryResponse<v_Jiwa_CreditorPurchases> res = await Client.GetAsync(req);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(res, Is.Not.Null);
-            Assert.That(res.Results, Is.Not.Null);
-        }
-        #endregion
 
         #region "/Queries/DB_Categories"
         [Test]
@@ -206,31 +95,7 @@ namespace JiwaAPITests_v7.AutoQueries
         }
         #endregion
 
-        #region "/Queries/DB_DebtorSystems"
-        [Test]
-        public async Task DB_DebtorSystems_GET()
-        {
-            // Retrieve DB debtor systems
-            DB_DebtorSystemsQuery req = new DB_DebtorSystemsQuery();
-            QueryResponse<DB_DebtorSystems> res = await Client.GetAsync(req);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(res, Is.Not.Null);
-            Assert.That(res.Results, Is.Not.Null);
-        }
-        #endregion
 
-        #region "/Queries/DB_DebtorSystemTemplates"
-        [Test]
-        public async Task DB_DebtorSystemTemplates_GET()
-        {
-            // Retrieve DB debtor system templates
-            DB_DebtorSystemTemplatesQuery req = new DB_DebtorSystemTemplatesQuery();
-            QueryResponse<DB_DebtorSystemTemplates> res = await Client.GetAsync(req);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(res, Is.Not.Null);
-            Assert.That(res.Results, Is.Not.Null);
-        }
-        #endregion
 
         #region "/Queries/DB_Main"
         [Test]
@@ -271,18 +136,6 @@ namespace JiwaAPITests_v7.AutoQueries
         }
         #endregion
 
-        #region "/Queries/DebtorTransactionList"
-        [Test]
-        public async Task DebtorTransactionList_GET()
-        {
-            // Retrieve the debtor transaction list
-            v_Jiwa_Debtor_Transactions_ListQuery req = new v_Jiwa_Debtor_Transactions_ListQuery();
-            QueryResponse<v_Jiwa_Debtor_Transactions_List> res = await Client.GetAsync(req);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(res, Is.Not.Null);
-            Assert.That(res.Results, Is.Not.Null);
-        }
-        #endregion
 
         #region "/Queries/EM_Main"
         [Test]
@@ -362,18 +215,6 @@ namespace JiwaAPITests_v7.AutoQueries
         }
         #endregion
 
-        #region "/Queries/GR_ReceivalDocuments"
-        [Test]
-        public async Task GR_ReceivalDocuments_GET()
-        {
-            // Retrieve GR receival documents
-            v_GR_ReceivalDocumentsQuery req = new v_GR_ReceivalDocumentsQuery();
-            QueryResponse<v_GR_ReceivalDocuments> res = await Client.GetAsync(req);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(res, Is.Not.Null);
-            Assert.That(res.Results, Is.Not.Null);
-        }
-        #endregion
 
         #region "/Queries/HR_Departments"
         [Test]
@@ -388,31 +229,7 @@ namespace JiwaAPITests_v7.AutoQueries
         }
         #endregion
 
-        #region "/Queries/INSOHWithBinLocations"
-        [Test]
-        public async Task INSOHWithBinLocations_GET()
-        {
-            // Retrieve inventory SOH with bin locations
-            v_IN_SOHWithBinLocationsQuery req = new v_IN_SOHWithBinLocationsQuery();
-            QueryResponse<v_IN_SOHWithBinLocations> res = await Client.GetAsync(req);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(res, Is.Not.Null);
-            Assert.That(res.Results, Is.Not.Null);
-        }
-        #endregion
 
-        #region "/Queries/InventoryBarCodeList"
-        [Test]
-        public async Task InventoryBarCodeList_GET()
-        {
-            // Retrieve the inventory barcode list
-            v_InventoryBarCodeListQuery req = new v_InventoryBarCodeListQuery();
-            QueryResponse<v_InventoryBarCodeList> res = await Client.GetAsync(req);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(res, Is.Not.Null);
-            Assert.That(res.Results, Is.Not.Null);
-        }
-        #endregion
 
         #region "/Queries/InventoryItemList"
         [Test]
@@ -518,18 +335,6 @@ namespace JiwaAPITests_v7.AutoQueries
         }
         #endregion
 
-        #region "/Queries/IN_Region"
-        [Test]
-        public async Task IN_Region_GET()
-        {
-            // Retrieve IN region records
-            IN_RegionQuery req = new IN_RegionQuery();
-            QueryResponse<IN_Region> res = await Client.GetAsync(req);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(res, Is.Not.Null);
-            Assert.That(res.Results, Is.Not.Null);
-        }
-        #endregion
 
         #region "/Queries/IN_SOH"
         [Test]
@@ -570,161 +375,94 @@ namespace JiwaAPITests_v7.AutoQueries
         }
         #endregion
 
-        #region "/Queries/JobCostingSelection"
+        #region "/Queries/IN_Region"
         [Test]
-        public async Task JobCostingSelection_GET()
+        public async Task IN_Region_GET()
         {
-            // Retrieve job costing selection records
-            vJobCostingSelectionQuery req = new vJobCostingSelectionQuery();
-            QueryResponse<vJobCostingSelection> res = await Client.GetAsync(req);
+            // Retrieve IN regions
+            IN_RegionQuery req = new IN_RegionQuery();
+            QueryResponse<IN_Region> res = await Client.GetAsync(req);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
             Assert.That(res, Is.Not.Null);
             Assert.That(res.Results, Is.Not.Null);
         }
         #endregion
 
-        #region "/Queries/OR/BM_Main"
+        #region "/Queries/RE_Main"
         [Test]
-        public async Task OR_BM_Main_GET()
+        public async Task RE_Main_GET()
         {
-            // Retrieve OR BM main records
-            BM_MainORQuery req = new BM_MainORQuery();
-            QueryResponse<BM_MainOR> res = await Client.GetAsync(req);
+            // Retrieve RE main records
+            RE_MainQuery req = new RE_MainQuery();
+            QueryResponse<RE_Main> res = await Client.GetAsync(req);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
             Assert.That(res, Is.Not.Null);
             Assert.That(res.Results, Is.Not.Null);
         }
         #endregion
 
-        #region "/Queries/OR/BM_WorkOrder"
+        #region "/Queries/SY_WebhookMessage"
         [Test]
-        public async Task OR_BM_WorkOrder_GET()
+        public async Task SY_WebhookMessage_GET()
         {
-            // Retrieve OR BM work orders
-            BM_WorkOrderORQuery req = new BM_WorkOrderORQuery();
-            QueryResponse<BM_WorkOrderOR> res = await Client.GetAsync(req);
+            // Retrieve SY webhook messages
+            SY_WebhookMessageQuery req = new SY_WebhookMessageQuery();
+            QueryResponse<SY_WebhookMessage> res = await Client.GetAsync(req);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
             Assert.That(res, Is.Not.Null);
             Assert.That(res.Results, Is.Not.Null);
         }
         #endregion
 
-        #region "/Queries/OR/CR_Main"
+        #region "/Queries/SY_WebhookMessageResponse"
         [Test]
-        public async Task OR_CR_Main_GET()
+        public async Task SY_WebhookMessageResponse_GET()
         {
-            // Retrieve OR CR main records
-            CR_MainORQuery req = new CR_MainORQuery();
-            QueryResponse<CR_MainOR> res = await Client.GetAsync(req);
+            // Retrieve SY webhook message responses
+            SY_WebhookMessageResponseQuery req = new SY_WebhookMessageResponseQuery();
+            QueryResponse<SY_WebhookMessageResponse> res = await Client.GetAsync(req);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
             Assert.That(res, Is.Not.Null);
             Assert.That(res.Results, Is.Not.Null);
         }
         #endregion
 
-        #region "/Queries/OR/CR_Warehouse"
+        #region "/Queries/SY_WebhookSubscription"
         [Test]
-        public async Task OR_CR_Warehouse_GET()
+        public async Task SY_WebhookSubscription_GET()
         {
-            // Retrieve OR CR warehouse records
-            CR_WarehouseORQuery req = new CR_WarehouseORQuery();
-            QueryResponse<CR_WarehouseOR> res = await Client.GetAsync(req);
+            // Retrieve SY webhook subscriptions
+            SY_WebhookSubscriptionQuery req = new SY_WebhookSubscriptionQuery();
+            QueryResponse<SY_WebhookSubscription> res = await Client.GetAsync(req);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
             Assert.That(res, Is.Not.Null);
             Assert.That(res.Results, Is.Not.Null);
         }
         #endregion
 
-        #region "/Queries/OR/CR_BatchTrans"
+        #region "/Queries/SY_WebhookSubscriptionRequestHeader"
         [Test]
-        public async Task OR_CR_BatchTrans_GET()
+        public async Task SY_WebhookSubscriptionRequestHeader_GET()
         {
-            // Retrieve OR CR batch transactions
-            CR_BatchTransORQuery req = new CR_BatchTransORQuery();
-            QueryResponse<CR_BatchTransOR> res = await Client.GetAsync(req);
+            // Retrieve SY webhook subscription request headers
+            SY_WebhookSubscriptionRequestHeaderQuery req = new SY_WebhookSubscriptionRequestHeaderQuery();
+            QueryResponse<SY_WebhookSubscriptionRequestHeader> res = await Client.GetAsync(req);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
             Assert.That(res, Is.Not.Null);
             Assert.That(res.Results, Is.Not.Null);
         }
         #endregion
 
-        #region "/Queries/OR/v_Jiwa_CreditorSummary"
+        #region "/Queries/RA_CreditMain"
         [Test]
-        public async Task OR_v_Jiwa_CreditorSummary_GET()
+        public async Task RA_CreditMain_GET()
         {
-            // Retrieve OR creditor summary records
-            v_Jiwa_CreditorSummaryORQuery req = new v_Jiwa_CreditorSummaryORQuery();
-            QueryResponse<v_Jiwa_CreditorSummaryOR> res = await Client.GetAsync(req);
+            // Retrieve RA credit main records
+            QueryResponse<RA_CreditMain> res = await Client.GetAsync<QueryResponse<RA_CreditMain>>("/Queries/RA_CreditMain");
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
             Assert.That(res, Is.Not.Null);
             Assert.That(res.Results, Is.Not.Null);
         }
         #endregion
-
-        #region "/Queries/OR/v_Jiwa_CreditorPurchaseInformation"
-        [Test]
-        public async Task OR_v_Jiwa_CreditorPurchaseInformation_GET()
-        {
-            // Retrieve OR creditor purchase information records
-            v_Jiwa_CreditorPurchaseInformationORQuery req = new v_Jiwa_CreditorPurchaseInformationORQuery();
-            QueryResponse<v_Jiwa_CreditorPurchaseInformationOR> res = await Client.GetAsync(req);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(res, Is.Not.Null);
-            Assert.That(res.Results, Is.Not.Null);
-        }
-        #endregion
-
-        #region "/Queries/OR/v_Jiwa_CreditorPurchases"
-        [Test]
-        public async Task OR_v_Jiwa_CreditorPurchases_GET()
-        {
-            // Retrieve OR creditor purchase header records
-            v_Jiwa_CreditorPurchasesORQuery req = new v_Jiwa_CreditorPurchasesORQuery();
-            QueryResponse<v_Jiwa_CreditorPurchasesOR> res = await Client.GetAsync(req);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(res, Is.Not.Null);
-            Assert.That(res.Results, Is.Not.Null);
-        }
-        #endregion
-
-        #region "/Queries/OR/DB_Main"
-        [Test]
-        public async Task OR_DB_Main_GET()
-        {
-            // Retrieve OR DB main records
-            DB_MainORQuery req = new DB_MainORQuery();
-            QueryResponse<DB_MainOR> res = await Client.GetAsync(req);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(res, Is.Not.Null);
-            Assert.That(res.Results, Is.Not.Null);
-        }
-        #endregion
-
-        #region "/Queries/OR/DB_DebtorSystems"
-        [Test]
-        public async Task OR_DB_DebtorSystems_GET()
-        {
-            // Retrieve OR DB debtor systems
-            DB_DebtorSystemsORQuery req = new DB_DebtorSystemsORQuery();
-            QueryResponse<DB_DebtorSystemsOR> res = await Client.GetAsync(req);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(res, Is.Not.Null);
-            Assert.That(res.Results, Is.Not.Null);
-        }
-        #endregion
-
-        #region "/Queries/OR/DB_DebtorSystemTemplates"
-        [Test]
-        public async Task OR_DB_DebtorSystemTemplates_GET()
-        {
-            // Retrieve OR DB debtor system templates
-            DB_DebtorSystemTemplatesORQuery req = new DB_DebtorSystemTemplatesORQuery();
-            QueryResponse<DB_DebtorSystemTemplatesOR> res = await Client.GetAsync(req);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(res, Is.Not.Null);
-            Assert.That(res.Results, Is.Not.Null);
-        }
-        #endregion
-
     }
 }

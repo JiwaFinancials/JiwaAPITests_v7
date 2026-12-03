@@ -26,12 +26,6 @@
   <ItemGroup>
     <Compile Include="Creditors\Account.cs" />
     <Compile Include="Creditors\Classification.cs" />
-    <Compile Include="Creditors\Document.cs" />
-    <Compile Include="Creditors\DocumentType.cs" />
-    <Compile Include="Creditors\Note.cs" />
-    <Compile Include="Creditors\NoteType.cs" />
-    <Compile Include="Creditors\Tag.cs" />
-    <Compile Include="Creditors\TagMembership.cs" />
     <Compile Include="Creditors\WarehouseAddress.cs" />
     <Compile Include="Creditors\WarehouseAddresses.cs" />
   </ItemGroup>

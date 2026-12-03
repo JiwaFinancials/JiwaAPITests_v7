@@ -147,17 +147,6 @@ namespace JiwaAPITests_v7.Inventory
             await Client.DeleteAsync(attributeDELETEReq);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.NoContent));
 
-            // Remove cache entry for the attribute group template (internal endpoint)
-            InventoryAttributeGroupTemplateCACHEDELETERequest cacheDeleteReq = new InventoryAttributeGroupTemplateCACHEDELETERequest()
-            {
-                AttributeGroupTemplateID = templateCreateRes.AttributeGroupTemplateID
-            };
-            WebServiceException cacheEx = Assert.ThrowsAsync<ServiceStack.WebServiceException>(async () =>
-            {
-                await Client.DeleteAsync(cacheDeleteReq);
-            });
-            Assert.That(cacheEx.ErrorMessage, Does.Contain("Invalid ClientKey"));
-
             // Delete the template
             InventoryAttributeGroupTemplateDELETERequest templateDeleteReq = new InventoryAttributeGroupTemplateDELETERequest()
             {

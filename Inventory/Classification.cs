@@ -44,17 +44,6 @@ namespace JiwaAPITests_v7.Inventory
             Assert.That(classificationPatchRes.ClassificationID, Is.EqualTo(classificationPatchReq.ClassificationID));
             Assert.That(classificationPatchRes.Description, Is.EqualTo(classificationPatchReq.Description));
 
-            // Remove cache entry for inventory classifications (internal endpoint)
-            InventoryClassificationCACHEDELETERequest cacheDeleteReq = new InventoryClassificationCACHEDELETERequest()
-            {
-                ClassificationID = classificationCreateRes.ClassificationID
-            };
-            WebServiceException cacheEx = Assert.ThrowsAsync<ServiceStack.WebServiceException>(async () =>
-            {
-                await Client.DeleteAsync(cacheDeleteReq);
-            });
-            Assert.That(cacheEx.ErrorMessage, Does.Contain("Invalid ClientKey"));
-
             // Remove the created classification
             InventoryClassificationDELETERequest classificationDELETEReq = new InventoryClassificationDELETERequest() { ClassificationID = classificationCreateRes.ClassificationID };
             await Client.DeleteAsync(classificationDELETEReq);

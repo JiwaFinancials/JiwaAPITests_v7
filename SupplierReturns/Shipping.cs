@@ -1,29 +1,24 @@
 using JiwaFinancials.Jiwa.JiwaServiceModel;
 using NUnit.Framework;
-using ServiceStack;
 using System;
 using System.Threading.Tasks;
 
 namespace JiwaAPITests_v7.SupplierReturns
 {
-    public class Shipping : JiwaAPITest_v7
+    public class Shipping : SupplierReturnTestBase
     {
-        #region "{Main}"
         [Test]
         public async Task SupplierReturnShipping_GET_NotFound_ForInvalidShippingID()
         {
-            // Attempt to read a supplier return shipping that does not exist.
-            SupplierReturnShippingGETRequest shippingGetReq = new SupplierReturnShippingGETRequest()
+            // The API exposes only a GET route for supplier return shipping, so no test-owned
+            // shipping record can be created through the public routes.
+            SupplierReturnShippingGETRequest shippingGetReq = new SupplierReturnShippingGETRequest
             {
                 ShippingID = Guid.NewGuid().ToString()
             };
 
-            WebServiceException ex = Assert.ThrowsAsync<WebServiceException>(async () =>
-            {
-                _ = await Client.GetAsync(shippingGetReq);
-            });
-            Assert.That(ex.StatusCode, Is.EqualTo(404));
+            // Verify that an unknown shipping record cannot be read
+            await AssertNotFound(() => Client.GetAsync(shippingGetReq));
         }
-        #endregion
     }
 }

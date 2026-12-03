@@ -1,5 +1,6 @@
 using JiwaFinancials.Jiwa.JiwaServiceModel;
 using JiwaFinancials.Jiwa.JiwaServiceModel.Bills;
+using JiwaFinancials.Jiwa.JiwaServiceModel.CustomFields;
 using JiwaFinancials.Jiwa.JiwaServiceModel.Inventory;
 using ServiceStack;
 using System.Collections.Generic;
@@ -13,7 +14,7 @@ using BillStageDto = JiwaFinancials.Jiwa.JiwaServiceModel.Bills.BillStage;
 
 namespace JiwaAPITests_v7.Bills
 {
-    public class Stage : JiwaAPITest_v7
+    public class Stage : BillTestBase
     {
         private async Task<InventoryItem> CreateInventoryItem(string description, decimal defaultPrice)
         {
@@ -292,6 +293,123 @@ namespace JiwaAPITests_v7.Bills
             await DeleteBill(billCreateRes.BillID);
         }
         #endregion
+
+        [Test]
+        public async Task BillStages_CustomFields_GET()
+        {
+            // Read all bill stage custom fields.
+            List<CustomField> customFields = await Client.GetAsync(new BillStageCustomFieldsGETManyRequest());
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+            Assert.That(customFields, Is.Not.Null);
+            if (customFields.Count == 0)
+            {
+                // Verify a missing bill stage custom field returns 404.
+                WebServiceException ex = Assert.ThrowsAsync<WebServiceException>(async () =>
+                {
+                    _ = await Client.GetAsync(new BillStageCustomFieldGETRequest()
+                    {
+                        SettingID = "TEST_SETTING_DOES_NOT_EXIST"
+                    });
+                });
+                Assert.That(ex.StatusCode, Is.EqualTo(404));
+                return;
+            }
+
+            // Read each bill stage custom field.
+            foreach (CustomField customField in customFields)
+            {
+                CustomField customFieldGetRes = await Client.GetAsync(new BillStageCustomFieldGETRequest()
+                {
+                    SettingID = customField.SettingID
+                });
+
+                Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+                Assert.That(customFieldGetRes.SettingID, Is.EqualTo(customField.SettingID));
+            }
+        }
+
+        [Test]
+        public async Task BillStages_CustomFieldValues_GET_PATCH()
+        {
+            // Create a bill with a stage for custom field value tests.
+            BillDto bill = await CreateBillWithCustomFieldResourcesAsync();
+            string stageId = bill.Stages[0].StageID;
+
+            // Read all custom field values for the stage.
+            BillStageCustomFieldValuesGETManyRequest valuesGetManyReq = new BillStageCustomFieldValuesGETManyRequest()
+            {
+                BillID = bill.BillID,
+                StageID = stageId
+            };
+
+            List<CustomFieldValue> values = await Client.GetAsync(valuesGetManyReq);
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+            Assert.That(values, Is.Not.Null);
+            if (values.Count == 0)
+            {
+                string missingSettingId = "TEST_SETTING_DOES_NOT_EXIST";
+
+                // Verify a missing stage custom field value returns 404 for GET and PATCH.
+                WebServiceException getEx = Assert.ThrowsAsync<WebServiceException>(async () =>
+                {
+                    _ = await Client.GetAsync(new BillStageCustomFieldValueGETRequest()
+                    {
+                        BillID = bill.BillID,
+                        StageID = stageId,
+                        SettingID = missingSettingId
+                    });
+                });
+                Assert.That(getEx.StatusCode, Is.EqualTo(404));
+
+                WebServiceException patchEx = Assert.ThrowsAsync<WebServiceException>(async () =>
+                {
+                    _ = await Client.PatchAsync(new BillStageCustomFieldValuePATCHRequest()
+                    {
+                        BillID = bill.BillID,
+                        StageID = stageId,
+                        SettingID = missingSettingId,
+                        Contents = "Test value"
+                    });
+                });
+                Assert.That(patchEx.StatusCode, Is.EqualTo(404));
+                await DeleteBillAsync(bill.BillID);
+                return;
+            }
+
+            // Read, update, and verify each stage custom field value.
+            foreach (CustomFieldValue value in values)
+            {
+                BillStageCustomFieldValueGETRequest valueGetReq = new BillStageCustomFieldValueGETRequest()
+                {
+                    BillID = bill.BillID,
+                    StageID = stageId,
+                    SettingID = value.SettingID
+                };
+
+                CustomFieldValue valueGetRes = await Client.GetAsync(valueGetReq);
+                Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+                Assert.That(valueGetRes.SettingID, Is.EqualTo(value.SettingID));
+
+                BillStageCustomFieldValuePATCHRequest valuePatchReq = new BillStageCustomFieldValuePATCHRequest()
+                {
+                    BillID = bill.BillID,
+                    StageID = stageId,
+                    SettingID = value.SettingID,
+                    Contents = value.Contents
+                };
+
+                CustomFieldValue valuePatchRes = await Client.PatchAsync(valuePatchReq);
+                Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+                Assert.That(valuePatchRes.SettingID, Is.EqualTo(valuePatchReq.SettingID));
+
+                // Verify the stage custom field value can be read after PATCH.
+                valueGetRes = await Client.GetAsync(valueGetReq);
+                Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+                Assert.That(valueGetRes.Contents, Is.EqualTo(valuePatchReq.Contents));
+            }
+
+            await DeleteBillAsync(bill.BillID);
+        }
 
         private async Task DeleteBill(string billId)
         {

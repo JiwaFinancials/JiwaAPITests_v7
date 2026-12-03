@@ -1,4 +1,5 @@
 using JiwaFinancials.Jiwa.JiwaServiceModel;
+using JiwaFinancials.Jiwa.JiwaServiceModel.CustomFields;
 using JiwaFinancials.Jiwa.JiwaServiceModel.WorkOrders;
 using NUnit.Framework;
 using ServiceStack;
@@ -97,6 +98,120 @@ namespace JiwaAPITests_v7.WorkOrders
             stagesGetManyRes = await Client.GetAsync(stagesGetManyReq);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
             Assert.That(stagesGetManyRes.Any(x => x.StageID == stageCreateRes.StageID), Is.False);
+        }
+
+        [Test]
+        public async Task WorkOrders_Stages_CustomFields_GET()
+        {
+            // Read all work order stage custom fields.
+            List<CustomField> customFields = await Client.GetAsync(new WorkOrderStageCustomFieldsGETManyRequest());
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+            Assert.That(customFields, Is.Not.Null);
+            if (customFields.Count == 0)
+            {
+                // Verify a missing work order stage custom field returns 404.
+                WebServiceException ex = Assert.ThrowsAsync<WebServiceException>(async () =>
+                {
+                    _ = await Client.GetAsync(new WorkOrderStageCustomFieldGETRequest()
+                    {
+                        SettingID = "TEST_SETTING_DOES_NOT_EXIST"
+                    });
+                });
+                Assert.That(ex.StatusCode, Is.EqualTo(404));
+                return;
+            }
+
+            // Read each work order stage custom field.
+            foreach (CustomField customField in customFields)
+            {
+                CustomField customFieldGetRes = await Client.GetAsync(new WorkOrderStageCustomFieldGETRequest()
+                {
+                    SettingID = customField.SettingID
+                });
+
+                Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+                Assert.That(customFieldGetRes.SettingID, Is.EqualTo(customField.SettingID));
+            }
+        }
+
+        [Test]
+        public async Task WorkOrders_Stages_CustomFieldValues_GET_PATCH()
+        {
+            // Create a work order to use for stage custom field value tests.
+            WorkOrderDto workOrder = await CreateWorkOrderAsync();
+            string stageID = workOrder.Stages[0].StageID;
+
+            // Read all custom field values for the stage.
+            WorkOrderStageCustomFieldValuesGETManyRequest valuesGetManyReq = new WorkOrderStageCustomFieldValuesGETManyRequest()
+            {
+                WorkOrderID = workOrder.WorkOrderID,
+                StageID = stageID
+            };
+
+            List<CustomFieldValue> values = await Client.GetAsync(valuesGetManyReq);
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+            Assert.That(values, Is.Not.Null);
+            if (values.Count == 0)
+            {
+                string missingSettingID = "TEST_SETTING_DOES_NOT_EXIST";
+
+                // Verify a missing stage custom field value returns 404 for GET and PATCH.
+                WebServiceException getEx = Assert.ThrowsAsync<WebServiceException>(async () =>
+                {
+                    _ = await Client.GetAsync(new WorkOrderStageCustomFieldValueGETRequest()
+                    {
+                        WorkOrderID = workOrder.WorkOrderID,
+                        StageID = stageID,
+                        SettingID = missingSettingID
+                    });
+                });
+                Assert.That(getEx.StatusCode, Is.EqualTo(404));
+
+                WebServiceException patchEx = Assert.ThrowsAsync<WebServiceException>(async () =>
+                {
+                    _ = await Client.PatchAsync(new WorkOrderStageCustomFieldValuePATCHRequest()
+                    {
+                        WorkOrderID = workOrder.WorkOrderID,
+                        StageID = stageID,
+                        SettingID = missingSettingID,
+                        Contents = "Test value"
+                    });
+                });
+                Assert.That(patchEx.StatusCode, Is.EqualTo(404));
+                return;
+            }
+
+            // Read and update each stage custom field value.
+            foreach (CustomFieldValue value in values)
+            {
+                WorkOrderStageCustomFieldValueGETRequest valueGetReq = new WorkOrderStageCustomFieldValueGETRequest()
+                {
+                    WorkOrderID = workOrder.WorkOrderID,
+                    StageID = stageID,
+                    SettingID = value.SettingID
+                };
+
+                CustomFieldValue valueGetRes = await Client.GetAsync(valueGetReq);
+                Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+                Assert.That(valueGetRes.SettingID, Is.EqualTo(value.SettingID));
+
+                WorkOrderStageCustomFieldValuePATCHRequest valuePatchReq = new WorkOrderStageCustomFieldValuePATCHRequest()
+                {
+                    WorkOrderID = workOrder.WorkOrderID,
+                    StageID = stageID,
+                    SettingID = value.SettingID,
+                    Contents = value.Contents
+                };
+
+                CustomFieldValue valuePatchRes = await Client.PatchAsync(valuePatchReq);
+                Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+                Assert.That(valuePatchRes.SettingID, Is.EqualTo(valuePatchReq.SettingID));
+
+                // Verify the stage custom field value can be read after PATCH.
+                valueGetRes = await Client.GetAsync(valueGetReq);
+                Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+                Assert.That(valueGetRes.Contents, Is.EqualTo(valuePatchReq.Contents));
+            }
         }
         #endregion
     }

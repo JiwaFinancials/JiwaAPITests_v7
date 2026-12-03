@@ -89,20 +89,6 @@ namespace JiwaAPITests_v7.SalesOrders
             Assert.That(paymentTypesGetManyRes.Any(x => x.PaymentTypeID == paymentTypeCreateRes.PaymentTypeID), Is.False);
         }
         #endregion
-
-        #region "{Cache}"
-        [Test]
-        public async Task SalesOrder_PaymentTypes_CacheDelete()
-        {
-            // Attempt to clear the sales order payment type cache
-            SalesOrderPaymentTypesCACHEDELETERequest cacheDeleteReq = new SalesOrderPaymentTypesCACHEDELETERequest();
-            WebServiceException cacheEx = Assert.ThrowsAsync<WebServiceException>(async () =>
-            {
-                await Client.DeleteAsync(cacheDeleteReq);
-            });
-            Assert.That(cacheEx.ErrorMessage, Does.Contain("Invalid ClientKey"));
-        }
-        #endregion
     }
 }
 

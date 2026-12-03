@@ -6945,15 +6945,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual string CategoryID { get; set; }
     }
 
-    [Route("/Inventory/Categories/", "GET")]
-    [ApiResponse(Description = "Read OK", StatusCode = 200)]
-    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
-    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
-    public partial class InventoryCategoryGETManyRequest
-        : IReturn<List<InventoryCategory>>
-    {
-    }
-
     [Route("/Inventory/Categories/{CategoryID}", "GET")]
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
     [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
@@ -19479,16 +19470,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual string SubscriptionID { get; set; }
     }
 
-    [Route("/Webhooks/Subscribers/{SubscriberID}/Subscriptions/{SubscriptionID}/", "PATCH")]
-    [ApiResponse(Description = "Updated OK", StatusCode = 200)]
-    [ApiResponse(Description = "No subscription with the SubscriberID or SubscriptionID provided was found", StatusCode = 404)]
-    public partial class WebhooksSubscriptionPATCHRequest
-        : Subscription, IReturn<Subscription>
-    {
-        public virtual Guid SubscriberID { get; set; }
-        public virtual Guid SubscriptionID { get; set; }
-    }
-
     [Route("/Webhooks/Subscribers/{SubscriberID}/Subscriptions/", "POST")]
     [ApiResponse(Description = "Created OK", StatusCode = 201)]
     [ApiResponse(Description = "No Subscriber with the SubscriberID was found.", StatusCode = 404)]
@@ -21549,18 +21530,11 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Carriers
 
     public partial class CarrierService
     {
-        public CarrierService()
-        {
-            CustomFieldValues = new List<CustomFieldValue> { };
-        }
-
         public virtual string ServiceID { get; set; }
         public virtual string ServiceName { get; set; }
         public virtual bool? DefaultItem { get; set; }
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
         public virtual bool? Enabled { get; set; }
-        public virtual decimal? MaximumWeight { get; set; }
-        public virtual List<CustomFieldValue> CustomFieldValues { get; set; }
     }
 
 }
@@ -22147,31 +22121,21 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Debtors
         public virtual List<CustomFieldValue> CustomFieldValues { get; set; }
     }
 
-    public partial class DebtorDeliveryAddress
+    public class DebtorDeliveryAddress
     {
-        public DebtorDeliveryAddress()
-        {
-            CustomFieldValues = new List<CustomFieldValue> { };
-        }
-
-        public virtual bool? IsDefault { get; set; }
-        public virtual string DeliveryAddressID { get; set; }
-        public virtual string DeliveryAddressName { get; set; }
-        public virtual string DeliveryAddressCode { get; set; }
-        public virtual string Address1 { get; set; }
-        public virtual string Address2 { get; set; }
-        public virtual string Address3 { get; set; }
-        public virtual string Address4 { get; set; }
-        public virtual string Postcode { get; set; }
-        public virtual string Country { get; set; }
-        public virtual string Notes { get; set; }
-        public virtual string CourierDetails { get; set; }
-        public virtual string EDIStoreLocationCode { get; set; }
-        public virtual decimal? Latitude { get; set; }
-        public virtual decimal? Longitude { get; set; }
-        public virtual string EmailAddress { get; set; }
-        public virtual string Phone { get; set; }
-        public virtual List<CustomFieldValue> CustomFieldValues { get; set; }
+        virtual public Nullable<bool> IsDefault { get; set; }
+        virtual public string DeliveryAddressID { get; set; }
+        virtual public string DeliveryAddressName { get; set; }
+        virtual public string DeliveryAddressCode { get; set; }
+        virtual public string Address1 { get; set; }
+        virtual public string Address2 { get; set; }
+        virtual public string Address3 { get; set; }
+        virtual public string Address4 { get; set; }
+        virtual public string Postcode { get; set; }
+        virtual public string Country { get; set; }
+        virtual public string Notes { get; set; }
+        virtual public string CourierDetails { get; set; }
+        virtual public string EDIStoreLocationCode { get; set; }
     }
 
     public partial class DebtorDirector

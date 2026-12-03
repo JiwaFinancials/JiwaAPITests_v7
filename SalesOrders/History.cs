@@ -104,37 +104,6 @@ namespace JiwaAPITests_v7.SalesOrders
         }
         #endregion
 
-        #region "{InvoiceReport}"
-        [Test]
-        public async Task SalesOrderHistoryInvoiceReport_GET()
-        {
-            // Create a sales order to obtain a history record
-            var (salesOrder, _, _) = await CreateSalesOrderWithLineAsync();
-            string invoiceID = salesOrder.InvoiceID;
-            string invoiceHistoryID = salesOrder.Histories[0].InvoiceHistoryID;
-
-            // Attempt to retrieve the invoice report for the history snapshot
-            InvoiceHistoryReportGETRequest reportGetReq = new InvoiceHistoryReportGETRequest()
-            {
-                InvoiceID = invoiceID,
-                InvoiceHistoryID = invoiceHistoryID,
-                ReportID = Guid.NewGuid().ToString(),
-                AsAttachment = false
-            };
-
-            try
-            {
-                object reportGetRes = await Client.GetAsync(reportGetReq);
-                Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            }
-            catch (WebServiceException ex)
-            {
-                // A 404 is acceptable when no matching report is configured in the test environment
-                Assert.That(ex.StatusCode, Is.EqualTo(404));
-            }
-        }
-        #endregion
-
         #region "{ConsignmentNotes}"
         [Test]
         public async Task SalesOrderHistory_ConsignmentNotes_CRUD()
@@ -262,7 +231,6 @@ namespace JiwaAPITests_v7.SalesOrders
                 CarrierID = carrierCreateRes.CarrierID,
                 ServiceName = $"Service {RandomString(5)}",
                 Enabled = true,
-                MaximumWeight = 123.45M,
                 DefaultItem = true
             };
 

@@ -170,7 +170,7 @@ namespace JiwaAPITests_v7.WorkOrders
             {
                 PartNo = RandomString(5),
                 Description = "Work Order Stage Input Line Detail Test Item",
-                DefaultPrice = 12.50M
+                DefaultPrice = 12.50M,
             };
 
             InventoryItem inputItemCreateRes = await Client.PostAsync(inputItemCreateReq);
@@ -198,6 +198,51 @@ namespace JiwaAPITests_v7.WorkOrders
             WorkOrderInput inputCreateRes = await Client.PostAsync(inputCreateReq);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
             Assert.That(inputCreateRes.InputID, Is.Not.Null);
+
+            // Update the work order.
+            WorkOrderPATCHRequest workOrderPatchReq = new WorkOrderPATCHRequest()
+            {
+                WorkOrderID = workOrderCreateRes.WorkOrderID,
+                Reference = "Updated work order reference " + RandomString(6),
+                DateRequired = DateTime.Today.AddDays(14),
+                ProductionQuantity = 1M
+            };
+
+            JiwaFinancials.Jiwa.JiwaServiceModel.WorkOrders.WorkOrder workOrderPatchRes = await Client.PatchAsync(workOrderPatchReq);
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+            Assert.That(workOrderPatchRes.WorkOrderID, Is.EqualTo(workOrderPatchReq.WorkOrderID));
+            Assert.That(workOrderPatchRes.WorkOrderID, Is.EqualTo(workOrderCreateRes.WorkOrderID));
+            Assert.That(workOrderPatchRes.Reference, Is.EqualTo(workOrderPatchReq.Reference));
+            Assert.That(workOrderPatchRes.DateRequired, Is.EqualTo(workOrderPatchReq.DateRequired));
+            Assert.That(workOrderPatchRes.ProductionQuantity, Is.EqualTo(workOrderPatchReq.ProductionQuantity));
+
+            //Start the work order.
+            workOrderPatchReq = new WorkOrderPATCHRequest()
+            {
+                WorkOrderID = workOrderCreateRes.WorkOrderID,
+                Status = WorkOrderStatuses.Started
+            };
+
+            workOrderPatchRes = await Client.PatchAsync(workOrderPatchReq);
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+            Assert.That(workOrderPatchRes.WorkOrderID, Is.EqualTo(workOrderPatchReq.WorkOrderID));
+            Assert.That(workOrderPatchRes.WorkOrderID, Is.EqualTo(workOrderCreateRes.WorkOrderID));
+            Assert.That(workOrderPatchRes.Status, Is.EqualTo(workOrderPatchReq.Status));
+
+            // Set input item quantity to 0 so that line details can be appended to the input.
+            WorkOrderInputPATCHRequest inputPatchReq = new WorkOrderInputPATCHRequest()
+            {
+                WorkOrderID = workOrderID,
+                StageID = stageID,
+                InputID = inputCreateRes.InputID,
+                Quantity = 0M
+            };
+
+            WorkOrderInput inputPatchRes = await Client.PatchAsync(inputPatchReq);
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+            Assert.That(inputPatchRes.InputID, Is.EqualTo(inputPatchReq.InputID));
+            Assert.That(inputPatchRes.InputID, Is.EqualTo(inputCreateRes.InputID));
+            Assert.That(inputPatchRes.Quantity, Is.EqualTo(inputPatchReq.Quantity));
 
             // Read all line details for the stage input.
             WorkOrderInputLineDetailsGETManyRequest lineDetailsGetManyReq = new WorkOrderInputLineDetailsGETManyRequest()

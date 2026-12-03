@@ -1,6 +1,8 @@
 using JiwaFinancials.Jiwa.JiwaServiceModel;
-using JiwaFinancials.Jiwa.JiwaServiceModel.Inventory;
+using JiwaFinancials.Jiwa.JiwaServiceModel.Inventory.PricingGroup;
+using NUnit.Framework;
 using ServiceStack;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -8,51 +10,67 @@ namespace JiwaAPITests_v7.Inventory
 {
     public class PricingGroup : JiwaAPITest_v7
     {
-        #region "{Main}"
         [Test]
         public async Task InventoryPricingGroup_CRUD()
         {
-            // Create a pricing group
             InventoryPricingGroupPOSTRequest createReq = new InventoryPricingGroupPOSTRequest()
             {
-                Description = "Pricing " + RandomString(5)
+                Description = "Inventory Pricing Group " + RandomString(5)
             };
-            var createRes = await Client.PostAsync(createReq);
+
+            InventoryPricingGroup created = await Client.PostAsync(createReq);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
+            Assert.That(created.PricingGroupID, !Is.Null);
 
-            // Read all pricing groups
-            var getManyRes = await Client.GetAsync(new InventoryPricingGroupsGETManyRequest());
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(getManyRes.Any(x => x.PricingGroupID == createRes.PricingGroupID), Is.True);
-
-            // Read and update the pricing group
-            InventoryPricingGroupGETRequest getReq = new InventoryPricingGroupGETRequest() { PricingGroupID = createRes.PricingGroupID };
-            var getRes = await Client.GetAsync(getReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-
-            InventoryPricingGroupPATCHRequest patchReq = new InventoryPricingGroupPATCHRequest()
+            bool deleted = false;
+            try
             {
-                PricingGroupID = createRes.PricingGroupID,
-                Description = "Updated " + RandomString(5)
-            };
-            var patchRes = await Client.PatchAsync(patchReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(patchRes.PricingGroupID, Is.EqualTo(patchReq.PricingGroupID));
-            Assert.That(patchRes.PricingGroupID, Is.EqualTo(createRes.PricingGroupID));
+                List<InventoryPricingGroup> many = await Client.GetAsync(new InventoryPricingGroupsGETManyRequest());
+                Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+                Assert.That(many.Any(x => x.PricingGroupID == created.PricingGroupID), Is.True);
 
-            // Remove pricing group cache entry (internal endpoint)
-            WebServiceException cacheEx = Assert.ThrowsAsync<WebServiceException>(async () =>
+                InventoryPricingGroup got = await Client.GetAsync(new InventoryPricingGroupGETRequest()
+                {
+                    PricingGroupID = created.PricingGroupID
+                });
+                Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+
+                InventoryPricingGroup patched = await Client.PatchAsync(new InventoryPricingGroupPATCHRequest()
+                {
+                    PricingGroupID = created.PricingGroupID,
+                    Description = "Updated " + RandomString(5)
+                });
+                Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+
+                got = await Client.GetAsync(new InventoryPricingGroupGETRequest() { PricingGroupID = created.PricingGroupID });
+                Assert.That(got.Description, Is.EqualTo(patched.Description));
+
+                await Client.DeleteAsync(new InventoryPricingGroupDELETERequest()
+                {
+                    PricingGroupID = created.PricingGroupID
+                });
+                Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.NoContent));
+                deleted = true;
+
+                WebServiceException ex = Assert.ThrowsAsync<WebServiceException>(async () =>
+                {
+                    await Client.GetAsync(new InventoryPricingGroupGETRequest()
+                    {
+                        PricingGroupID = created.PricingGroupID
+                    });
+                });
+                Assert.That(ex.StatusCode, Is.EqualTo(404));
+            }
+            finally
             {
-                await Client.DeleteAsync(new InventoryPricingGroupCACHEDELETERequest());
-            });
-            Assert.That(cacheEx.ErrorMessage, Does.Contain("Invalid ClientKey"));
-
-            // Delete the pricing group
-            await Client.DeleteAsync(new InventoryPricingGroupDELETERequest() { PricingGroupID = createRes.PricingGroupID });
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.NoContent));
+                if (!deleted)
+                {
+                    await Client.DeleteAsync(new InventoryPricingGroupDELETERequest()
+                    {
+                        PricingGroupID = created.PricingGroupID
+                    });
+                }
+            }
         }
-        #endregion
     }
 }
-
-

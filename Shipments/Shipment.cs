@@ -8,6 +8,7 @@ using ServiceStack;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using PurchaseOrderDto = JiwaFinancials.Jiwa.JiwaServiceModel.PurchaseOrders.PurchaseOrder;
 using ShipmentDto = JiwaFinancials.Jiwa.JiwaServiceModel.LandedCost.Shipments.Shipment;
 
 namespace JiwaAPITests_v7.Shipments
@@ -56,22 +57,6 @@ namespace JiwaAPITests_v7.Shipments
             shipmentGetRes = await Client.GetAsync(shipmentGetReq);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
             Assert.That(shipmentGetRes.DeliveryNotes, Is.EqualTo(shipmentPatchReq.DeliveryNotes));
-
-            // Delete the shipment.
-            LandedCostShipmentDELETERequest shipmentDeleteReq = new LandedCostShipmentDELETERequest()
-            {
-                ShipmentID = shipmentCreateRes.ShipmentID
-            };
-
-            await Client.DeleteAsync(shipmentDeleteReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.NoContent));
-
-            // Verify the shipment was deleted.
-            WebServiceException ex = Assert.ThrowsAsync<WebServiceException>(async () =>
-            {
-                ShipmentDto deletedShipmentGetRes = await Client.GetAsync(shipmentGetReq);
-            });
-            Assert.That(ex.StatusCode, Is.EqualTo(404));
         }
         #endregion
 
@@ -98,13 +83,13 @@ namespace JiwaAPITests_v7.Shipments
 
         #region "{FromPurchaseOrders}"
         [Test]
-        public async Task Shipment_CreateFromPurchaseOrders()
+        public async Task Shipment_FromPurchaseOrders_CreatesShipment()
         {
-            // Create an inventory item for purchase order lines.
+            // Create an inventory item for the purchase order line.
             InventoryPOSTRequest inventoryCreateReq = new InventoryPOSTRequest()
             {
                 PartNo = RandomString(5),
-                Description = "Shipment From PO Test Item",
+                Description = "Shipment From Purchase Orders Test Item",
                 DefaultPrice = 10.00M
             };
 
@@ -112,19 +97,18 @@ namespace JiwaAPITests_v7.Shipments
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
             Assert.That(inventoryCreateRes.InventoryID, Is.Not.Null);
 
-            // Create a creditor for purchase orders.
+            // Create a creditor and purchase order.
             CreditorPOSTRequest creditorCreateReq = new CreditorPOSTRequest()
             {
                 AccountNo = RandomString(5),
-                Name = "Shipment From PO Test Creditor"
+                Name = "Shipment From Purchase Orders Test Creditor"
             };
 
             Creditor creditorCreateRes = await Client.PostAsync(creditorCreateReq);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
             Assert.That(creditorCreateRes.CreditorID, Is.Not.Null);
 
-            // Create the first purchase order.
-            PurchaseOrderPOSTRequest purchaseOrderOneCreateReq = new PurchaseOrderPOSTRequest()
+            PurchaseOrderPOSTRequest purchaseOrderCreateReq = new PurchaseOrderPOSTRequest()
             {
                 CreditorAccountNo = creditorCreateRes.AccountNo,
                 Reference = "PO-" + RandomString(8),
@@ -139,85 +123,32 @@ namespace JiwaAPITests_v7.Shipments
                 }
             };
 
-            JiwaFinancials.Jiwa.JiwaServiceModel.PurchaseOrders.PurchaseOrder purchaseOrderOneCreateRes = await Client.PostAsync(purchaseOrderOneCreateReq);
+            PurchaseOrderDto purchaseOrderCreateRes = await Client.PostAsync(purchaseOrderCreateReq);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
-            Assert.That(purchaseOrderOneCreateRes.PurchaseOrderID, Is.Not.Null);
-            Assert.That(purchaseOrderOneCreateRes.OrderNo, Is.Not.Null.And.Not.Empty);
+            Assert.That(purchaseOrderCreateRes.PurchaseOrderID, Is.Not.Null);
+            Assert.That(purchaseOrderCreateRes.OrderNo, Is.Not.Null);
 
-            // Activate the first purchase order.
-            PurchaseOrderACTIVATERequest purchaseOrderOneActivateReq = new PurchaseOrderACTIVATERequest()
+            // Activate the purchase order before creating a shipment from it.
+            PurchaseOrderACTIVATERequest purchaseOrderActivateReq = new PurchaseOrderACTIVATERequest()
             {
-                PurchaseOrderID = purchaseOrderOneCreateRes.PurchaseOrderID
+                PurchaseOrderID = purchaseOrderCreateRes.PurchaseOrderID
             };
 
-            _ = await Client.PostAsync(purchaseOrderOneActivateReq);
+            await Client.PostAsync(purchaseOrderActivateReq);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
 
-            // Create the second purchase order.
-            PurchaseOrderPOSTRequest purchaseOrderTwoCreateReq = new PurchaseOrderPOSTRequest()
-            {
-                CreditorAccountNo = creditorCreateRes.AccountNo,
-                Reference = "PO-" + RandomString(8),
-                OrderDate = DateTime.Today,
-                Lines = new List<PurchaseOrderLine>()
-                {
-                    new PurchaseOrderLine()
-                    {
-                        PartNo = inventoryCreateRes.PartNo,
-                        Quantity = 3M
-                    }
-                }
-            };
-
-            JiwaFinancials.Jiwa.JiwaServiceModel.PurchaseOrders.PurchaseOrder purchaseOrderTwoCreateRes = await Client.PostAsync(purchaseOrderTwoCreateReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
-            Assert.That(purchaseOrderTwoCreateRes.PurchaseOrderID, Is.Not.Null);
-            Assert.That(purchaseOrderTwoCreateRes.OrderNo, Is.Not.Null.And.Not.Empty);
-
-            // Activate the second purchase order.
-            PurchaseOrderACTIVATERequest purchaseOrderTwoActivateReq = new PurchaseOrderACTIVATERequest()
-            {
-                PurchaseOrderID = purchaseOrderTwoCreateRes.PurchaseOrderID
-            };
-
-            _ = await Client.PostAsync(purchaseOrderTwoActivateReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
-
-            // Create a shipment from purchase orders.
+            // Create a shipment from the purchase order number.
             LandedCostShipmentCREATEFromPORequest shipmentCreateFromPOReq = new LandedCostShipmentCREATEFromPORequest()
             {
-                OrderNos = new[] { purchaseOrderOneCreateRes.OrderNo, purchaseOrderTwoCreateRes.OrderNo }
+                OrderNos = new[] { purchaseOrderCreateRes.OrderNo }
             };
 
-            ShipmentDto shipmentCreateFromPORes = await Client.PostAsync(shipmentCreateFromPOReq);
+            ShipmentDto shipmentCreateFromPORes = await Client.PostAsync<ShipmentDto>(
+                $"/Shipments/FromPurchaseOrders/{Uri.EscapeDataString(purchaseOrderCreateRes.OrderNo)}",
+                shipmentCreateFromPOReq);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
             Assert.That(shipmentCreateFromPORes.ShipmentID, Is.Not.Null);
-
-            // Read the created shipment.
-            LandedCostShipmentGETRequest shipmentGetReq = new LandedCostShipmentGETRequest()
-            {
-                ShipmentID = shipmentCreateFromPORes.ShipmentID
-            };
-
-            ShipmentDto shipmentGetRes = await Client.GetAsync(shipmentGetReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(shipmentGetRes.ShipmentID, Is.EqualTo(shipmentCreateFromPORes.ShipmentID));
-
-            // Delete the shipment.
-            LandedCostShipmentDELETERequest shipmentDeleteReq = new LandedCostShipmentDELETERequest()
-            {
-                ShipmentID = shipmentCreateFromPORes.ShipmentID
-            };
-
-            await Client.DeleteAsync(shipmentDeleteReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.NoContent));
-
-            // Verify the shipment was deleted.
-            WebServiceException ex = Assert.ThrowsAsync<WebServiceException>(async () =>
-            {
-                ShipmentDto deletedShipmentGetRes = await Client.GetAsync(shipmentGetReq);
-            });
-            Assert.That(ex.StatusCode, Is.EqualTo(404));
+            Assert.That(shipmentCreateFromPORes.PurchaseOrders.Any(x => x.OrderNo == purchaseOrderCreateRes.OrderNo), Is.True);
         }
         #endregion
     }

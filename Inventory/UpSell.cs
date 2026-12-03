@@ -20,8 +20,43 @@ namespace JiwaAPITests_v7.Inventory
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
 
             // Create an up sell for the inventory item.
-            await Client.PostAsync(new InventoryUpSellPOSTRequest() { InventoryID = item.InventoryID, UpSellInventoryID = linkedItem.InventoryID });
+            InventoryUpSell upSell = await Client.PostAsync(new InventoryUpSellPOSTRequest()
+            {
+                InventoryID = item.InventoryID,
+                UpSellInventoryID = linkedItem.InventoryID,
+                UpSellQuantity = 1
+            });
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
+
+            // Read, update, verify and delete the up sell.
+            InventoryUpSell got = await Client.GetAsync(new InventoryUpSellGETRequest()
+            {
+                InventoryID = item.InventoryID,
+                UpSellID = upSell.UpSellID
+            });
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+
+            InventoryUpSell patched = await Client.PatchAsync(new InventoryUpSellPATCHRequest()
+            {
+                InventoryID = item.InventoryID,
+                UpSellID = upSell.UpSellID,
+                UpSellQuantity = 2
+            });
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+
+            got = await Client.GetAsync(new InventoryUpSellGETRequest()
+            {
+                InventoryID = item.InventoryID,
+                UpSellID = upSell.UpSellID
+            });
+            Assert.That(got.UpSellQuantity, Is.EqualTo(patched.UpSellQuantity));
+
+            await Client.DeleteAsync(new InventoryUpSellDELETERequest()
+            {
+                InventoryID = item.InventoryID,
+                UpSellID = upSell.UpSellID
+            });
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.NoContent));
 
             // Delete the temporary inventory items.
             await DeleteInventoryItemAsync(item.InventoryID);

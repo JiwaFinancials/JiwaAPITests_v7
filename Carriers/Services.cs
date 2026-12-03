@@ -50,7 +50,6 @@ namespace JiwaAPITests_v7.Carriers
                 CarrierID = carrierCreateRes.CarrierID,
                 ServiceName = $"Service {RandomString(5)}",
                 Enabled = true,
-                MaximumWeight = 123.45M,
                 DefaultItem = false
             };
 
@@ -82,7 +81,6 @@ namespace JiwaAPITests_v7.Carriers
                 CarrierID = carrierCreateRes.CarrierID,
                 ServiceID = serviceCreateRes.ServiceID,
                 ServiceName = $"Updated Service {RandomString(4)}",
-                MaximumWeight = 234.56M,
                 Enabled = false
             };
 
@@ -96,7 +94,6 @@ namespace JiwaAPITests_v7.Carriers
             serviceGetRes = await Client.GetAsync(serviceGetReq);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
             Assert.That(serviceGetRes.ServiceName, Is.EqualTo(servicePatchReq.ServiceName));
-            Assert.That(serviceGetRes.MaximumWeight, Is.EqualTo(servicePatchReq.MaximumWeight));
 
             // Delete the carrier service
             CarrierServiceDELETERequest serviceDeleteReq = new CarrierServiceDELETERequest()

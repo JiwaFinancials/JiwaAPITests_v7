@@ -31,8 +31,21 @@ namespace JiwaAPITests_v7.Inventory
             }
 
             // Create a component for the inventory item.
-            await Client.PostAsync(new InventoryComponentPOSTRequest() { InventoryID = item.InventoryID, ComponentInventoryID = linkedItem.InventoryID });
+            InventoryComponent component = await Client.PostAsync(new InventoryComponentPOSTRequest()
+            {
+                InventoryID = item.InventoryID,
+                ComponentInventoryID = linkedItem.InventoryID,
+                ComponentQuantity = 1
+            });
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
+
+            // Delete the created component.
+            await Client.DeleteAsync(new InventoryComponentDELETERequest()
+            {
+                InventoryID = item.InventoryID,
+                ComponentID = component.ComponentID
+            });
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.NoContent));
 
             // Delete the temporary inventory items.
             await DeleteInventoryItemAsync(item.InventoryID);

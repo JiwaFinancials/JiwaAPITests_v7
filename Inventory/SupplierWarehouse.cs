@@ -43,6 +43,50 @@ namespace JiwaAPITests_v7.Inventory
                 }
             }
 
+            // Create, read and delete a supplier warehouse when a region and supplier are available.
+            if (regions.Count > 0)
+            {
+                string regionName = ReadString(regions[0], "RegionName");
+                if (!string.IsNullOrWhiteSpace(regionName))
+                {
+                    var suppliers = await Client.GetAsync(new InventorySuppliersGETManyRequest()
+                    {
+                        InventoryID = item.InventoryID,
+                        RegionName = regionName
+                    });
+                    if (suppliers.Count > 0)
+                    {
+                        string supplierId = ReadString(suppliers[0], "SupplierID");
+                        InventorySupplierWarehouse warehouse = await Client.PostAsync(new InventorySupplierWarehousePOSTRequest()
+                        {
+                            InventoryID = item.InventoryID,
+                            RegionName = regionName,
+                            SupplierID = supplierId,
+                            DeliveryDays = 1
+                        });
+                        Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
+
+                        await Client.GetAsync(new InventorySupplierWarehouseGETRequest()
+                        {
+                            InventoryID = item.InventoryID,
+                            RegionName = regionName,
+                            SupplierID = supplierId,
+                            SupplierWarehouseID = warehouse.SupplierWarehouseID
+                        });
+                        Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+
+                        await Client.DeleteAsync(new InventorySupplierWarehouseDELETERequest()
+                        {
+                            InventoryID = item.InventoryID,
+                            RegionName = regionName,
+                            SupplierID = supplierId,
+                            SupplierWarehouseID = warehouse.SupplierWarehouseID
+                        });
+                        Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.NoContent));
+                    }
+                }
+            }
+
             // Delete the temporary inventory item.
             await DeleteInventoryItemAsync(item.InventoryID);
         }

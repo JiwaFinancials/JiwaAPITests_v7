@@ -17,6 +17,86 @@ namespace JiwaAPITests_v7.WarehouseTransfersOut
     public class Lines : JiwaAPITest_v7
     {
         [Test]
+        public async Task WarehouseTransferOutLines_POST_PATCH()
+        {
+            // Create inventory items for the transfer.
+            InventoryItem item1 = await Client.PostAsync(new InventoryPOSTRequest()
+            {
+                PartNo = RandomString(5),
+                Description = "Warehouse transfer line test item 1",
+                DefaultPrice = 10M
+            });
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
+            InventoryItem item2 = await Client.PostAsync(new InventoryPOSTRequest()
+            {
+                PartNo = RandomString(5),
+                Description = "Warehouse transfer line test item 2",
+                DefaultPrice = 10M
+            });
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
+
+            // Read logical warehouses for the transfer.
+            QueryResponse<IN_Logical> warehouses = await Client.GetAsync(new IN_LogicalQuery());
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+            Assert.That(warehouses.Results, Is.Not.Null);
+            Assert.That(warehouses.Results.Count, Is.GreaterThan(1));
+            IN_Logical sourceWarehouse = warehouses.Results.First();
+            IN_Logical destinationWarehouse = warehouses.Results.First(x => x.IN_LogicalID != sourceWarehouse.IN_LogicalID);
+
+            // Create a transfer with one inline line.
+            WarehouseTransferOutDto transfer = await Client.PostAsync(new WarehouseTransferOutPOSTRequest()
+            {
+                TransferDate = DateTime.Today,
+                SourceWarehouseID = sourceWarehouse.IN_LogicalID,
+                DestinationWarehouseID = destinationWarehouse.IN_LogicalID,
+                Notes = "Warehouse transfer line route test " + RandomString(8),
+                Lines = new List<WarehouseTransferOutLineDto>()
+                {
+                    new WarehouseTransferOutLineDto()
+                    {
+                        InventoryID = item1.InventoryID,
+                        PartNo = item1.PartNo,
+                        QuantityWanted = 1M
+                    }
+                }
+            });
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
+            Assert.That(transfer.WarehouseTransferOutID, Is.Not.Null.And.Not.Empty);
+
+            // Create a child line through the line route.
+            WarehouseTransferOutLineDto linePostRes = await Client.PostAsync(new WarehouseTransferOutLinePOSTRequest()
+            {
+                WarehouseTransferOutID = transfer.WarehouseTransferOutID,
+                InventoryID = item2.InventoryID,
+                PartNo = item2.PartNo,
+                QuantityWanted = 1M
+            });
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
+            Assert.That(linePostRes.WarehouseTransferOutLineID, Is.Not.Null.And.Not.Empty);
+            Assert.That(linePostRes.QuantityWanted, Is.EqualTo(1M));
+
+            // Update the child line.
+            WarehouseTransferOutLineDto linePatchRes = await Client.PatchAsync(new WarehouseTransferOutLinePATCHRequest()
+            {
+                WarehouseTransferOutID = transfer.WarehouseTransferOutID,
+                WarehouseTransferOutLineID = linePostRes.WarehouseTransferOutLineID,
+                QuantityWanted = 2.5M
+            });
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+            Assert.That(linePatchRes.WarehouseTransferOutLineID, Is.EqualTo(linePostRes.WarehouseTransferOutLineID));
+            Assert.That(linePatchRes.QuantityWanted, Is.EqualTo(2.5M));
+
+            // Verify the line update.
+            WarehouseTransferOutLineDto lineGetRes = await Client.GetAsync(new WarehouseTransferOutLineGETRequest()
+            {
+                WarehouseTransferOutID = transfer.WarehouseTransferOutID,
+                WarehouseTransferOutLineID = linePostRes.WarehouseTransferOutLineID
+            });
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+            Assert.That(lineGetRes.QuantityWanted, Is.EqualTo(2.5M));
+        }
+
+        [Test]
         public async Task WarehouseTransferOutLines_DeleteInlineLine()
         {
             InventoryItem item1 = await Client.PostAsync(new InventoryPOSTRequest() { PartNo = RandomString(5), Description = "Item1", DefaultPrice = 10M });

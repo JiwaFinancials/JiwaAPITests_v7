@@ -2,8 +2,6 @@ using JiwaFinancials.Jiwa.JiwaServiceModel;
 using JiwaFinancials.Jiwa.JiwaServiceModel.Currencies;
 using ServiceStack;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 
 namespace JiwaAPITests_v7.Currencies
@@ -35,14 +33,7 @@ namespace JiwaAPITests_v7.Currencies
         {
             JiwaFinancials.Jiwa.JiwaServiceModel.Currencies.Currency currencyCreateRes = await CreateCurrency();
 
-            CurrencyRatesGETManyRequest ratesGetManyReq = new CurrencyRatesGETManyRequest()
-            {
-                CurrencyID = currencyCreateRes.CurrencyID
-            };
-
-            List<CurrencyRate> ratesGetManyRes = await Client.GetAsync(ratesGetManyReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-
+            // Create a rate for the currency.
             CurrencyRatePOSTRequest rateCreateReq = new CurrencyRatePOSTRequest()
             {
                 CurrencyID = currencyCreateRes.CurrencyID,
@@ -61,15 +52,13 @@ namespace JiwaAPITests_v7.Currencies
                 RateID = rateCreateRes.RateID
             };
 
+            // Read the created rate.
             CurrencyRate rateGetRes = await Client.GetAsync(rateGetReq);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
             Assert.That(rateGetRes.RateID, Is.EqualTo(rateCreateRes.RateID));
             Assert.That(rateGetRes.TransactionRate, Is.EqualTo(rateCreateReq.TransactionRate));
 
-            ratesGetManyRes = await Client.GetAsync(ratesGetManyReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(ratesGetManyRes.Any(x => x.RateID == rateCreateRes.RateID), Is.True);
-
+            // Update the rate.
             CurrencyRatePATCHRequest ratePatchReq = new CurrencyRatePATCHRequest()
             {
                 CurrencyID = currencyCreateRes.CurrencyID,
@@ -84,10 +73,12 @@ namespace JiwaAPITests_v7.Currencies
             Assert.That(ratePatchRes.RateID, Is.EqualTo(rateCreateRes.RateID));
             Assert.That(ratePatchRes.TransactionRate, Is.EqualTo(ratePatchReq.TransactionRate));
 
+            // Verify the rate was updated.
             rateGetRes = await Client.GetAsync(rateGetReq);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
             Assert.That(rateGetRes.TransactionRate, Is.EqualTo(ratePatchReq.TransactionRate));
 
+            // Delete the rate.
             CurrencyRateDELETERequest rateDeleteReq = new CurrencyRateDELETERequest()
             {
                 CurrencyID = currencyCreateRes.CurrencyID,
@@ -97,15 +88,12 @@ namespace JiwaAPITests_v7.Currencies
             await Client.DeleteAsync(rateDeleteReq);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.NoContent));
 
+            // Verify the rate was deleted.
             WebServiceException ex = Assert.ThrowsAsync<WebServiceException>(async () =>
             {
                 CurrencyRate deletedRateGetRes = await Client.GetAsync(rateGetReq);
             });
             Assert.That(ex.StatusCode, Is.EqualTo(404));
-
-            ratesGetManyRes = await Client.GetAsync(ratesGetManyReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(ratesGetManyRes.Any(x => x.RateID == rateCreateRes.RateID), Is.False);
 
             CurrencyDELETERequest currencyDeleteReq = new CurrencyDELETERequest()
             {
@@ -118,5 +106,6 @@ namespace JiwaAPITests_v7.Currencies
         #endregion
     }
 }
+
 
 

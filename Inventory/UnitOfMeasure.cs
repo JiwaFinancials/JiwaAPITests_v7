@@ -19,8 +19,43 @@ namespace JiwaAPITests_v7.Inventory
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
 
             // Create a unit of measure for the inventory item.
-            await Client.PostAsync(new InventoryUnitOfMeasurePOSTRequest() { InventoryID = item.InventoryID, QuantityInnersPerUnitOfMeasure = 6, Name = "Half Dozen" });
+            InventoryUnitOfMeasure unit = await Client.PostAsync(new InventoryUnitOfMeasurePOSTRequest()
+            {
+                InventoryID = item.InventoryID,
+                QuantityInnersPerUnitOfMeasure = 6,
+                Name = "Half Dozen"
+            });
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
+
+            // Read, update, verify and delete the unit of measure.
+            InventoryUnitOfMeasure got = await Client.GetAsync(new InventoryUnitOfMeasureGETRequest()
+            {
+                InventoryID = item.InventoryID,
+                UnitOfMeasureID = unit.UnitOfMeasureID
+            });
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+
+            InventoryUnitOfMeasure patched = await Client.PatchAsync(new InventoryUnitOfMeasurePATCHRequest()
+            {
+                InventoryID = item.InventoryID,
+                UnitOfMeasureID = unit.UnitOfMeasureID,
+                Name = "Updated Half Dozen"
+            });
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+
+            got = await Client.GetAsync(new InventoryUnitOfMeasureGETRequest()
+            {
+                InventoryID = item.InventoryID,
+                UnitOfMeasureID = unit.UnitOfMeasureID
+            });
+            Assert.That(got.Name, Is.EqualTo(patched.Name));
+
+            await Client.DeleteAsync(new InventoryUnitOfMeasureDELETERequest()
+            {
+                InventoryID = item.InventoryID,
+                UnitOfMeasureID = unit.UnitOfMeasureID
+            });
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.NoContent));
 
             // Delete the temporary inventory item.
             await DeleteInventoryItemAsync(item.InventoryID);

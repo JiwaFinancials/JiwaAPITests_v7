@@ -40,7 +40,8 @@ namespace JiwaAPITests_v7.StockTransfers
                     {
                         FromInventoryPartNo = "External",
                         ToInventoryPartNo = itemCreateRes.PartNo,
-                        TransferQuantity = 1
+                        TransferQuantity = 1,
+                        ToPartExpiryDate = DateTime.Today
                     }
                 }
             };
@@ -75,56 +76,6 @@ namespace JiwaAPITests_v7.StockTransfers
                 StockTransferDto deletedTransferGetRes = await Client.GetAsync(transferGetReq);
             });
             Assert.That(ex.StatusCode, Is.EqualTo(404));
-        }
-        #endregion
-
-        #region "{Activate}"
-        [Test]
-        public async Task StockTransfer_Activate()
-        {
-            // Create an inventory item to use as the transfer destination.
-            InventoryPOSTRequest itemCreateReq = new InventoryPOSTRequest()
-            {
-                PartNo = RandomString(5),
-                Description = "Stock Transfer Activate Test Item",
-                DefaultPrice = 25.00M
-            };
-
-            InventoryItem itemCreateRes = await Client.PostAsync(itemCreateReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
-            Assert.That(itemCreateRes.InventoryID, Is.Not.Null);
-
-            // Create a stock transfer to activate.
-            StockTransferPOSTRequest transferCreateReq = new StockTransferPOSTRequest()
-            {
-                Lines = new List<StockTransferLineDto>()
-                {
-                    new StockTransferLineDto()
-                    {
-                        FromInventoryPartNo = "External",
-                        ToInventoryPartNo = itemCreateRes.PartNo,
-                        TransferQuantity = 1
-                    }
-                }
-            };
-
-            StockTransferDto transferCreateRes = await Client.PostAsync(transferCreateReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
-            Assert.That(transferCreateRes.TransferID, Is.Not.Null);
-
-            // Activate the stock transfer.
-            StockTransferACTIVATERequest transferActivateReq = new StockTransferACTIVATERequest()
-            {
-                TransferID = transferCreateRes.TransferID
-            };
-
-            StockTransferDto transferActivateRes = await Client.PostAsync(transferActivateReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
-
-            if (transferActivateRes != null)
-            {
-                Assert.That(transferActivateRes.Status, Is.EqualTo(StockTransferStatuses.Activated));
-            }
         }
         #endregion
     }

@@ -7,11 +7,12 @@ using System.Text;
 using System.Threading.Tasks;
 using ServiceStack;
 using JiwaFinancials.Jiwa.JiwaServiceModel.Bills;
+using JiwaFinancials.Jiwa.JiwaServiceModel.CustomFields;
 using JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or;
 
 namespace JiwaAPITests_v7.Bills
 {
-    public class Bill : JiwaAPITest_v7
+    public class Bill : BillTestBase
     {
         #region "{Main}"
         [Test]
@@ -180,6 +181,136 @@ namespace JiwaAPITests_v7.Bills
                 JiwaFinancials.Jiwa.JiwaServiceModel.Bills.Bill getDeletedRes = await Client.GetAsync(billGetReq);
             });
             Assert.That(ex.StatusCode, Is.EqualTo(404));
+        }
+
+        [Test]
+        public async Task Bill_PATCH()
+        {
+            // Create a bill to exercise the Bill PATCH route.
+            JiwaFinancials.Jiwa.JiwaServiceModel.Bills.Bill bill = await CreateBillWithCustomFieldResourcesAsync();
+
+            // Update the bill using its ID and verify the response identifies the same bill.
+            BillPATCHRequest billPatchReq = new BillPATCHRequest()
+            {
+                BillID = bill.BillID
+            };
+
+            JiwaFinancials.Jiwa.JiwaServiceModel.Bills.Bill billPatchRes = await Client.PatchAsync(billPatchReq);
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+            Assert.That(billPatchRes.BillID, Is.EqualTo(billPatchReq.BillID));
+
+            await DeleteBillAsync(bill.BillID);
+        }
+
+        [Test]
+        public async Task Bills_CustomFields_GET()
+        {
+            // Read all bill custom fields.
+            List<CustomField> customFields = await Client.GetAsync(new BillCustomFieldsGETManyRequest());
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+            Assert.That(customFields, Is.Not.Null);
+            if (customFields.Count == 0)
+            {
+                // Verify a missing bill custom field returns 404.
+                WebServiceException ex = Assert.ThrowsAsync<WebServiceException>(async () =>
+                {
+                    _ = await Client.GetAsync(new BillCustomFieldGETRequest()
+                    {
+                        SettingID = "TEST_SETTING_DOES_NOT_EXIST"
+                    });
+                });
+                Assert.That(ex.StatusCode, Is.EqualTo(404));
+                return;
+            }
+
+            // Read each bill custom field.
+            foreach (CustomField customField in customFields)
+            {
+                CustomField customFieldGetRes = await Client.GetAsync(new BillCustomFieldGETRequest()
+                {
+                    SettingID = customField.SettingID
+                });
+
+                Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+                Assert.That(customFieldGetRes.SettingID, Is.EqualTo(customField.SettingID));
+            }
+        }
+
+        [Test]
+        public async Task Bills_CustomFieldValues_GET_PATCH()
+        {
+            // Create a bill to use for custom field value tests.
+            JiwaFinancials.Jiwa.JiwaServiceModel.Bills.Bill bill = await CreateBillWithCustomFieldResourcesAsync();
+
+            // Read all custom field values for the bill.
+            BillCustomFieldValuesGETManyRequest valuesGetManyReq = new BillCustomFieldValuesGETManyRequest()
+            {
+                BillID = bill.BillID
+            };
+
+            List<CustomFieldValue> values = await Client.GetAsync(valuesGetManyReq);
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+            Assert.That(values, Is.Not.Null);
+            if (values.Count == 0)
+            {
+                string missingSettingId = "TEST_SETTING_DOES_NOT_EXIST";
+
+                // Verify a missing bill custom field value returns 404 for GET and PATCH.
+                WebServiceException getEx = Assert.ThrowsAsync<WebServiceException>(async () =>
+                {
+                    _ = await Client.GetAsync(new BillCustomFieldValueGETRequest()
+                    {
+                        BillID = bill.BillID,
+                        SettingID = missingSettingId
+                    });
+                });
+                Assert.That(getEx.StatusCode, Is.EqualTo(404));
+
+                WebServiceException patchEx = Assert.ThrowsAsync<WebServiceException>(async () =>
+                {
+                    _ = await Client.PatchAsync(new BillCustomFieldValuePATCHRequest()
+                    {
+                        BillID = bill.BillID,
+                        SettingID = missingSettingId,
+                        Contents = "Test value"
+                    });
+                });
+                Assert.That(patchEx.StatusCode, Is.EqualTo(404));
+                await DeleteBillAsync(bill.BillID);
+                return;
+            }
+
+            // Read, update, and verify each bill custom field value.
+            foreach (CustomFieldValue value in values)
+            {
+                BillCustomFieldValueGETRequest valueGetReq = new BillCustomFieldValueGETRequest()
+                {
+                    BillID = bill.BillID,
+                    SettingID = value.SettingID
+                };
+
+                CustomFieldValue valueGetRes = await Client.GetAsync(valueGetReq);
+                Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+                Assert.That(valueGetRes.SettingID, Is.EqualTo(value.SettingID));
+
+                BillCustomFieldValuePATCHRequest valuePatchReq = new BillCustomFieldValuePATCHRequest()
+                {
+                    BillID = bill.BillID,
+                    SettingID = value.SettingID,
+                    Contents = value.Contents
+                };
+
+                CustomFieldValue valuePatchRes = await Client.PatchAsync(valuePatchReq);
+                Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+                Assert.That(valuePatchRes.SettingID, Is.EqualTo(valuePatchReq.SettingID));
+
+                // Verify the bill custom field value can be read after PATCH.
+                valueGetRes = await Client.GetAsync(valueGetReq);
+                Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+                Assert.That(valueGetRes.Contents, Is.EqualTo(valuePatchReq.Contents));
+            }
+
+            await DeleteBillAsync(bill.BillID);
         }
         #endregion
     }

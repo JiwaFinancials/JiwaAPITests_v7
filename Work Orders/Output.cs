@@ -1,4 +1,5 @@
 using JiwaFinancials.Jiwa.JiwaServiceModel;
+using JiwaFinancials.Jiwa.JiwaServiceModel.CustomFields;
 using JiwaFinancials.Jiwa.JiwaServiceModel.Inventory;
 using JiwaFinancials.Jiwa.JiwaServiceModel.WorkOrders;
 using NUnit.Framework;
@@ -126,6 +127,120 @@ namespace JiwaAPITests_v7.WorkOrders
             outputsGetManyRes = await Client.GetAsync(outputsGetManyReq);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
             Assert.That(outputsGetManyRes.Any(x => x.OutputID == outputCreateRes.OutputID), Is.False);
+        }
+
+        [Test]
+        public async Task WorkOrders_Outputs_CustomFields_GET()
+        {
+            // Read all work order output custom fields.
+            List<CustomField> customFields = await Client.GetAsync(new WorkOrderOutputCustomFieldsGETManyRequest());
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+            Assert.That(customFields, Is.Not.Null);
+            if (customFields.Count == 0)
+            {
+                // Verify a missing work order output custom field returns 404.
+                WebServiceException ex = Assert.ThrowsAsync<WebServiceException>(async () =>
+                {
+                    _ = await Client.GetAsync(new WorkOrderOutputCustomFieldGETRequest()
+                    {
+                        SettingID = "TEST_SETTING_DOES_NOT_EXIST"
+                    });
+                });
+                Assert.That(ex.StatusCode, Is.EqualTo(404));
+                return;
+            }
+
+            // Read each work order output custom field.
+            foreach (CustomField customField in customFields)
+            {
+                CustomField customFieldGetRes = await Client.GetAsync(new WorkOrderOutputCustomFieldGETRequest()
+                {
+                    SettingID = customField.SettingID
+                });
+
+                Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+                Assert.That(customFieldGetRes.SettingID, Is.EqualTo(customField.SettingID));
+            }
+        }
+
+        [Test]
+        public async Task WorkOrders_Outputs_CustomFieldValues_GET_PATCH()
+        {
+            // Create a work order to use for output custom field value tests.
+            WorkOrderDto workOrder = await CreateWorkOrderAsync();
+            string outputID = workOrder.Outputs[0].OutputID;
+
+            // Read all custom field values for the output.
+            WorkOrderOutputCustomFieldValuesGETManyRequest valuesGetManyReq = new WorkOrderOutputCustomFieldValuesGETManyRequest()
+            {
+                WorkOrderID = workOrder.WorkOrderID,
+                OutputID = outputID
+            };
+
+            List<CustomFieldValue> values = await Client.GetAsync(valuesGetManyReq);
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+            Assert.That(values, Is.Not.Null);
+            if (values.Count == 0)
+            {
+                string missingSettingID = "TEST_SETTING_DOES_NOT_EXIST";
+
+                // Verify a missing output custom field value returns 404 for GET and PATCH.
+                WebServiceException getEx = Assert.ThrowsAsync<WebServiceException>(async () =>
+                {
+                    _ = await Client.GetAsync(new WorkOrderOutputCustomFieldValueGETRequest()
+                    {
+                        WorkOrderID = workOrder.WorkOrderID,
+                        OutputID = outputID,
+                        SettingID = missingSettingID
+                    });
+                });
+                Assert.That(getEx.StatusCode, Is.EqualTo(404));
+
+                WebServiceException patchEx = Assert.ThrowsAsync<WebServiceException>(async () =>
+                {
+                    _ = await Client.PatchAsync(new WorkOrderOutputCustomFieldValuePATCHRequest()
+                    {
+                        WorkOrderID = workOrder.WorkOrderID,
+                        OutputID = outputID,
+                        SettingID = missingSettingID,
+                        Contents = "Test value"
+                    });
+                });
+                Assert.That(patchEx.StatusCode, Is.EqualTo(404));
+                return;
+            }
+
+            // Read and update each output custom field value.
+            foreach (CustomFieldValue value in values)
+            {
+                WorkOrderOutputCustomFieldValueGETRequest valueGetReq = new WorkOrderOutputCustomFieldValueGETRequest()
+                {
+                    WorkOrderID = workOrder.WorkOrderID,
+                    OutputID = outputID,
+                    SettingID = value.SettingID
+                };
+
+                CustomFieldValue valueGetRes = await Client.GetAsync(valueGetReq);
+                Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+                Assert.That(valueGetRes.SettingID, Is.EqualTo(value.SettingID));
+
+                WorkOrderOutputCustomFieldValuePATCHRequest valuePatchReq = new WorkOrderOutputCustomFieldValuePATCHRequest()
+                {
+                    WorkOrderID = workOrder.WorkOrderID,
+                    OutputID = outputID,
+                    SettingID = value.SettingID,
+                    Contents = value.Contents
+                };
+
+                CustomFieldValue valuePatchRes = await Client.PatchAsync(valuePatchReq);
+                Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+                Assert.That(valuePatchRes.SettingID, Is.EqualTo(valuePatchReq.SettingID));
+
+                // Verify the output custom field value can be read after PATCH.
+                valueGetRes = await Client.GetAsync(valueGetReq);
+                Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+                Assert.That(valueGetRes.Contents, Is.EqualTo(valuePatchReq.Contents));
+            }
         }
         #endregion
     }

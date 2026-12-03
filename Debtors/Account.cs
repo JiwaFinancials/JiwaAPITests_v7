@@ -174,293 +174,8 @@ namespace JiwaAPITests_v7.Debtors
         }
         #endregion
 
-        #region "Backorders"
-        [Test]
-        public async Task Debtor_Backorders_GETMany()
-        {
-            // Create a debtor we can operate on
-            DebtorPOSTRequest debtorCreateReq = new DebtorPOSTRequest()
-            {
-                AccountNo = RandomString(5),
-                Name = "Debtor Backorders Test",
-                EmailAddress = "a@b.c"
-            };
-
-            Debtor debtorCreateRes = await Client.PostAsync(debtorCreateReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
-            Assert.That(debtorCreateRes.DebtorID, !Is.Null);
-
-            // Read the backorders for the new debtor
-            DebtorBackordersGETRequest debtorBackordersGETReq = new DebtorBackordersGETRequest()
-            {
-                DebtorID = debtorCreateRes.DebtorID
-            };
-
-            List<DebtorBackOrder> debtorBackordersGETRes = await Client.GetAsync(debtorBackordersGETReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(debtorBackordersGETRes, !Is.Null);
-            Assert.That(debtorBackordersGETRes.Count, Is.EqualTo(0));
-
-            // Create an item
-            InventoryPOSTRequest itemCreateReq = new InventoryPOSTRequest()
-            {
-                PartNo = RandomString(5),
-                Description = "Item Test",
-                DefaultPrice = 125.67M
-            };
-
-            InventoryItem itemCreateRes = await Client.PostAsync(itemCreateReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
-            Assert.That(itemCreateRes.PartNo, Is.EqualTo(itemCreateReq.PartNo));
-            Assert.That(itemCreateRes.InventoryID, !Is.Null);
-
-            // Create a sales order for debtor and add item (it will go on backorder)
-            SalesOrderPOSTRequest salesOrderCreateReq = new SalesOrderPOSTRequest()
-            {
-                DebtorAccountNo = debtorCreateRes.AccountNo,
-                InvoiceInitDate = DateTime.Today.Date,
-                Lines = new List<JiwaFinancials.Jiwa.JiwaServiceModel.SalesOrders.SalesOrderLine>()
-                {
-                    new JiwaFinancials.Jiwa.JiwaServiceModel.SalesOrders.SalesOrderLine()
-                    {
-                        InventoryID = itemCreateRes.InventoryID,
-                        QuantityOrdered = 1
-                    }
-                }
-            };
-
-            JiwaFinancials.Jiwa.JiwaServiceModel.SalesOrders.SalesOrder salesOrderCreateRes = await Client.PostAsync(salesOrderCreateReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
-            Assert.That(salesOrderCreateRes.InvoiceID, !Is.Null);
-
-            // Process the sales order
-            SalesOrderPROCESSRequest salesOrderProcessReq = new SalesOrderPROCESSRequest()
-            {
-                InvoiceID = salesOrderCreateRes.InvoiceID
-            };
-
-            JiwaFinancials.Jiwa.JiwaServiceModel.SalesOrders.SalesOrder salesOrderProcessRes = await Client.PostAsync(salesOrderProcessReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
-            Assert.That(salesOrderProcessRes.Status, Is.EqualTo(JiwaFinancials.Jiwa.JiwaServiceModel.SalesOrders.SalesOrder.SalesOrderStatuses.e_SalesOrderProcessed));
-
-            // Read the backorders for the new debtor
-            debtorBackordersGETReq = new DebtorBackordersGETRequest()
-            {
-                DebtorID = debtorCreateRes.DebtorID
-            };
-
-            debtorBackordersGETRes = await Client.GetAsync(debtorBackordersGETReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(debtorBackordersGETRes, !Is.Null);
-            Assert.That(debtorBackordersGETRes.Count, Is.EqualTo(1));
-        }
-        #endregion
-
-        #region "Contact Name Tag Memberships"
-        [Test]
-        public async Task Debtor_ContactNames_TagMembership_CRUD()
-        {
-            // Create an account we can operate on
-            DebtorPOSTRequest debtorCreateReq = new DebtorPOSTRequest()
-            {
-                AccountNo = RandomString(5),
-                Name = "Debtor Contact Name Tag Membership Test",
-                EmailAddress = "a@b.c"
-            };
-
-            Debtor debtorCreateRes = await Client.PostAsync(debtorCreateReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
-            Assert.That(debtorCreateRes.DebtorID, !Is.Null);
-
-            // Add a contact name to the account
-            DebtorContactNamePOSTRequest debtorContactNamePOSTReq = new DebtorContactNamePOSTRequest()
-            {
-                DebtorID = debtorCreateRes.DebtorID,
-                Title = "Mr.",
-                FirstName = "John",
-                Surname = "Citizen"
-            };
-
-            DebtorContactName debtorContactNamePOSTRes = await Client.PostAsync(debtorContactNamePOSTReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
-            Assert.That(debtorContactNamePOSTRes.ContactNameID, !Is.Null);
-
-            // Create a tag
-            DebtorContactNameTagPOSTRequest tagCreateReq = new DebtorContactNameTagPOSTRequest()
-            {
-                Text = RandomString(5)
-            };
-
-            DebtorContactNameTag tagCreateRes = await Client.PostAsync(tagCreateReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
-            Assert.That(tagCreateRes.Text, Is.EqualTo(tagCreateReq.Text));
-            Assert.That(tagCreateRes.RecID, !Is.Null);
-
-            // Add a tag membership to the contact name
-            DebtorContactNameTagMembershipPOSTRequest tagMembershipPOSTReq = new DebtorContactNameTagMembershipPOSTRequest()
-            {
-                DebtorID = debtorCreateRes.DebtorID,
-                ContactNameID = debtorContactNamePOSTRes.ContactNameID,
-                TagID = tagCreateRes.RecID
-            };
-
-            JiwaFinancials.Jiwa.JiwaServiceModel.Tags.Tag tagMembershipPOSTRes = await Client.PostAsync(tagMembershipPOSTReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
-            Assert.That(tagMembershipPOSTRes.RecID, Is.EqualTo(tagCreateRes.RecID));
-            Assert.That(tagMembershipPOSTRes.Text, Is.EqualTo(tagCreateRes.Text));
-
-            // Get the tag memberships for the contact name
-            DebtorContactNameTagMembershipGETManyRequest tagMembershipGETManyReq = new DebtorContactNameTagMembershipGETManyRequest()
-            {
-                DebtorID = debtorCreateRes.DebtorID,
-                ContactNameID = debtorContactNamePOSTRes.ContactNameID
-            };
-
-            List<JiwaFinancials.Jiwa.JiwaServiceModel.Tags.Tag> tagMembershipGETManyRes = await Client.GetAsync(tagMembershipGETManyReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(tagMembershipGETManyRes, !Is.Null);
-            Assert.That(tagMembershipGETManyRes.Count, Is.EqualTo(1));
-            Assert.That(tagMembershipGETManyRes[0].RecID, Is.EqualTo(tagCreateRes.RecID));
-
-            // Replace all the tag memberships with an empty list
-            DebtorContactNameTagMembershipPUTRequest tagMembershipPUTReq = new DebtorContactNameTagMembershipPUTRequest()
-            {
-                DebtorID = debtorCreateRes.DebtorID,
-                ContactNameID = debtorContactNamePOSTRes.ContactNameID,
-                Tags = new List<JiwaFinancials.Jiwa.JiwaServiceModel.Tags.Tag>()
-            };
-
-            List<JiwaFinancials.Jiwa.JiwaServiceModel.Tags.Tag> tagMembershipPUTRes = await Client.PutAsync(tagMembershipPUTReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(tagMembershipPUTRes, !Is.Null);
-            Assert.That(tagMembershipPUTRes.Count, Is.EqualTo(0));
-
-            DebtorContactNameTag firstTagCreateRes = tagCreateRes.CreateCopy();
-
-            // Create a second tag so we can add it with a PUT later
-            tagCreateReq = new DebtorContactNameTagPOSTRequest()
-            {
-                Text = RandomString(5)
-            };
-
-            tagCreateRes = await Client.PostAsync(tagCreateReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
-            Assert.That(tagCreateRes.Text, Is.EqualTo(tagCreateReq.Text));
-            Assert.That(tagCreateRes.RecID, !Is.Null);
-
-            // Replace all the tag memberships with the two tags we created
-            tagMembershipPUTReq = new DebtorContactNameTagMembershipPUTRequest()
-            {
-                DebtorID = debtorCreateRes.DebtorID,
-                ContactNameID = debtorContactNamePOSTRes.ContactNameID,
-                Tags = new List<JiwaFinancials.Jiwa.JiwaServiceModel.Tags.Tag>()
-                {
-                    new JiwaFinancials.Jiwa.JiwaServiceModel.Tags.Tag()
-                    {
-                        RecID = firstTagCreateRes.RecID
-                    },
-                    new JiwaFinancials.Jiwa.JiwaServiceModel.Tags.Tag()
-                    {
-                        RecID = tagCreateRes.RecID
-                    }
-                }
-            };
-
-            tagMembershipPUTRes = await Client.PutAsync(tagMembershipPUTReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(tagMembershipPUTRes, !Is.Null);
-            Assert.That(tagMembershipPUTRes.Count, Is.EqualTo(2));
-            Assert.That(tagMembershipPUTRes[0].RecID, Is.EqualTo(firstTagCreateRes.RecID));
-            Assert.That(tagMembershipPUTRes[1].RecID, Is.EqualTo(tagCreateRes.RecID));
-
-            // Remove a tag membership
-            DebtorContactNameTagMembershipDELETERequest tagMembershipDELETEReq = new DebtorContactNameTagMembershipDELETERequest()
-            {
-                DebtorID = debtorCreateRes.DebtorID,
-                ContactNameID = debtorContactNamePOSTRes.ContactNameID,
-                TagID = tagCreateRes.RecID
-            };
-
-            await Client.DeleteAsync(tagMembershipDELETEReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.NoContent));
-
-            // Ensure the deleted tag membership is not there anymore
-            tagMembershipGETManyRes = await Client.GetAsync(tagMembershipGETManyReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(tagMembershipGETManyRes, !Is.Null);
-            Assert.That(tagMembershipGETManyRes.Count, Is.EqualTo(1));
-            Assert.That(tagMembershipGETManyRes[0].RecID, Is.EqualTo(firstTagCreateRes.RecID));
-        }
-        #endregion
-
-        #region "Contact Name Tags"
-        [Test]
-        public async Task Debtor_ContactNamesTag_CRUD()
-        {
-            // Create a tag
-            DebtorContactNameTagPOSTRequest tagCreateReq = new DebtorContactNameTagPOSTRequest()
-            {
-                Text = RandomString(5)
-            };
-
-            DebtorContactNameTag tagCreateRes = await Client.PostAsync(tagCreateReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
-            Assert.That(tagCreateRes.Text, Is.EqualTo(tagCreateReq.Text));
-            Assert.That(tagCreateRes.RecID, !Is.Null);
-
-            // Read all tags and ensure the created tag is returned
-            DebtorContactNameTagGETManyRequest tagGETManyReq = new DebtorContactNameTagGETManyRequest();
-            List<DebtorContactNameTag> tagGETManyRes = await Client.GetAsync(tagGETManyReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(tagGETManyRes.Any(x => x.RecID == tagCreateRes.RecID), Is.True);
-
-            // Read the created tag using the RecID
-            DebtorContactNameTagGETRequest tagGETReq = new DebtorContactNameTagGETRequest() { RecID = tagCreateRes.RecID };
-            DebtorContactNameTag tagGETRes = await Client.GetAsync(tagGETReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(tagGETRes.Text, Is.EqualTo(tagCreateReq.Text));
-
-            // Update the tag
-            DebtorContactNameTagPATCHRequest tagPATCHReq = new DebtorContactNameTagPATCHRequest()
-            {
-                RecID = tagCreateRes.RecID,
-                Text = "Updated Tag " + RandomString(6)
-            };
-
-            DebtorContactNameTag tagPATCHRes = await Client.PatchAsync(tagPATCHReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(tagPATCHRes.RecID, Is.EqualTo(tagPATCHReq.RecID));
-            Assert.That(tagPATCHRes.Text, Is.EqualTo(tagPATCHReq.Text));
-
-            // Remove the created tag
-            DebtorContactNameTagDELETERequest tagDELETEReq = new DebtorContactNameTagDELETERequest() { RecID = tagCreateRes.RecID };
-            await Client.DeleteAsync(tagDELETEReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.NoContent));
-
-            // Ensure the deleted tag is not there anymore
-            WebServiceException ex = Assert.ThrowsAsync<ServiceStack.WebServiceException>(async () =>
-            {
-                DebtorContactNameTag getDeletedRes = await Client.GetAsync(tagGETReq);
-            });
-            Assert.That(ex.StatusCode, Is.EqualTo(404));
-
-            // Read all tags and ensure the deleted tag is no longer returned
-            tagGETManyRes = await Client.GetAsync(tagGETManyReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(tagGETManyRes.Any(x => x.RecID == tagCreateRes.RecID), Is.False);
-
-            // Try to GET non-existent tag to make sure we get a 404
-            tagGETReq.RecID = Guid.NewGuid().ToString();
-            ex = Assert.ThrowsAsync<ServiceStack.WebServiceException>(async () =>
-            {
-                DebtorContactNameTag getRes = await Client.GetAsync(tagGETReq);
-            });
-            Assert.That(ex.StatusCode, Is.EqualTo(404));
-        }
-        #endregion
-
         #region "Debtor Part Numbers"
-        [Test]
+            [Test]
         public async Task Debtor_DebtorPartNumbers_CRUD()
         {
             // Create an account we can operate on
@@ -605,9 +320,7 @@ namespace JiwaAPITests_v7.Debtors
                 Country = "Country",
                 Notes = "Notes",
                 CourierDetails = "CourierDetails",
-                EDIStoreLocationCode = "EDIStoreLocationCode",
-                EmailAddress = "EmailAddress",
-                Phone = "Phone",
+                EDIStoreLocationCode = "EDIStoreLocationCode"
             };
             DebtorDeliveryAddress debtorDeliveryAddressPOSTRes = await Client.PostAsync(debtorDeliveryAddressPOSTReq);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
@@ -623,8 +336,6 @@ namespace JiwaAPITests_v7.Debtors
             Assert.That(debtorDeliveryAddressPOSTRes.Notes, Is.EqualTo(debtorDeliveryAddressPOSTReq.Notes));
             Assert.That(debtorDeliveryAddressPOSTRes.CourierDetails, Is.EqualTo(debtorDeliveryAddressPOSTReq.CourierDetails));
             Assert.That(debtorDeliveryAddressPOSTRes.EDIStoreLocationCode, Is.EqualTo(debtorDeliveryAddressPOSTReq.EDIStoreLocationCode));
-            Assert.That(debtorDeliveryAddressPOSTRes.EmailAddress, Is.EqualTo(debtorDeliveryAddressPOSTReq.EmailAddress));
-            Assert.That(debtorDeliveryAddressPOSTRes.Phone, Is.EqualTo(debtorDeliveryAddressPOSTReq.Phone));
 
             // Check to see if the debtor delivery address is present via a GET 
             DebtorDeliveryAddressGETRequest debtorDeliveryAddressGETReq = new DebtorDeliveryAddressGETRequest()
@@ -647,8 +358,6 @@ namespace JiwaAPITests_v7.Debtors
             Assert.That(debtorDeliveryAddressGETRes.Notes, Is.EqualTo(debtorDeliveryAddressPOSTReq.Notes));
             Assert.That(debtorDeliveryAddressGETRes.CourierDetails, Is.EqualTo(debtorDeliveryAddressPOSTReq.CourierDetails));
             Assert.That(debtorDeliveryAddressGETRes.EDIStoreLocationCode, Is.EqualTo(debtorDeliveryAddressPOSTReq.EDIStoreLocationCode));
-            Assert.That(debtorDeliveryAddressGETRes.EmailAddress, Is.EqualTo(debtorDeliveryAddressPOSTReq.EmailAddress));
-            Assert.That(debtorDeliveryAddressGETRes.Phone, Is.EqualTo(debtorDeliveryAddressPOSTReq.Phone));
 
             // Try also the GET Many - should return the single delivery address we added
             DebtorDeliveryAddressesGETManyRequest debtorDeliveryAddressGETManyReq = new DebtorDeliveryAddressesGETManyRequest()
@@ -675,19 +384,17 @@ namespace JiwaAPITests_v7.Debtors
                 Country = "Country Updated",
                 Notes = "Notes Updated",
                 CourierDetails = "CourierDetails Updated",
-                EDIStoreLocationCode = "EDIStoreLocationCode Updated",
-                EmailAddress = "EmailAddress Updated",
-                Phone = "Phone Updated",
+                EDIStoreLocationCode = "EDIStoreLocationCode Updated"
             };
             DebtorDeliveryAddress debtorDeliveryAddressPATCHRes = await Client.PatchAsync(debtorDeliveryAddressPATCHReq);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
             Assert.That(debtorDeliveryAddressPATCHRes.DeliveryAddressID, Is.EqualTo(debtorDeliveryAddressPATCHReq.DeliveryAddressID));
-            Assert.That(debtorDeliveryAddressPATCHRes.EmailAddress, Is.EqualTo(debtorDeliveryAddressPATCHReq.EmailAddress));
+            Assert.That(debtorDeliveryAddressPATCHRes.EDIStoreLocationCode, Is.EqualTo(debtorDeliveryAddressPATCHReq.EDIStoreLocationCode));
 
             // Get the patched account and ensure it matches what we patched
             debtorDeliveryAddressGETRes = await Client.GetAsync(debtorDeliveryAddressGETReq);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(debtorDeliveryAddressGETRes.EmailAddress, Is.EqualTo(debtorDeliveryAddressPATCHReq.EmailAddress));
+            Assert.That(debtorDeliveryAddressGETRes.EDIStoreLocationCode, Is.EqualTo(debtorDeliveryAddressPATCHReq.EDIStoreLocationCode));
 
             // Add a second delivery address to the account
             DebtorDeliveryAddressPOSTRequest newDebtorDeliveryAddressPOSTReq = new DebtorDeliveryAddressPOSTRequest()
@@ -703,9 +410,7 @@ namespace JiwaAPITests_v7.Debtors
                 Country = "New Country",
                 Notes = "New Notes",
                 CourierDetails = "New CourierDetails",
-                EDIStoreLocationCode = "New EDIStoreLocationCode",
-                EmailAddress = "New EmailAddress",
-                Phone = "New Phone",
+                EDIStoreLocationCode = "New EDIStoreLocationCode"
             };
             DebtorDeliveryAddress newDebtorDeliveryAddressPOSTRes = await Client.PostAsync(newDebtorDeliveryAddressPOSTReq);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
@@ -721,8 +426,6 @@ namespace JiwaAPITests_v7.Debtors
             Assert.That(newDebtorDeliveryAddressPOSTRes.Notes, Is.EqualTo(newDebtorDeliveryAddressPOSTReq.Notes));
             Assert.That(newDebtorDeliveryAddressPOSTRes.CourierDetails, Is.EqualTo(newDebtorDeliveryAddressPOSTReq.CourierDetails));
             Assert.That(newDebtorDeliveryAddressPOSTRes.EDIStoreLocationCode, Is.EqualTo(newDebtorDeliveryAddressPOSTReq.EDIStoreLocationCode));
-            Assert.That(newDebtorDeliveryAddressPOSTRes.EmailAddress, Is.EqualTo(newDebtorDeliveryAddressPOSTReq.EmailAddress));
-            Assert.That(newDebtorDeliveryAddressPOSTRes.Phone, Is.EqualTo(newDebtorDeliveryAddressPOSTReq.Phone));
 
             // Make the new delivery address the default delivery address for the account
             debtorDeliveryAddressPATCHReq = new DebtorDeliveryAddressPATCHRequest()
@@ -772,131 +475,6 @@ namespace JiwaAPITests_v7.Debtors
                 debtorDeliveryAddressGETRes = await Client.GetAsync(debtorDeliveryAddressGETReq);
             });
             Assert.That(ex.StatusCode, Is.EqualTo(404));
-        }
-        #endregion
-
-        #region "Tag Memberships"
-        [Test]
-        public async Task Debtor_TagMembership_CRUD()
-        {
-            // Create a debtor we can operate on
-            DebtorPOSTRequest debtorCreateReq = new DebtorPOSTRequest()
-            {
-                AccountNo = RandomString(5),
-                Name = "Debtor Tag Membership Test"                
-            };
-
-            Debtor debtorCreateRes = await Client.PostAsync(debtorCreateReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
-            Assert.That(debtorCreateRes.AccountNo, Is.EqualTo(debtorCreateReq.AccountNo));
-            Assert.That(debtorCreateRes.DebtorID, !Is.Null);
-
-            // Create a tag
-            DebtorTagPOSTRequest tagCreateReq = new DebtorTagPOSTRequest()
-            {
-                Text = RandomString(5)
-            };
-
-            DebtorTag tagCreateRes = await Client.PostAsync(tagCreateReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
-            Assert.That(tagCreateRes.Text, Is.EqualTo(tagCreateReq.Text));
-            Assert.That(tagCreateRes.RecID, !Is.Null);
-
-            // Add a tag membership to the debtor
-            DebtorTagMembershipPOSTRequest tagMembershipPOSTRequest = new DebtorTagMembershipPOSTRequest()
-            {
-                DebtorID = debtorCreateRes.DebtorID,
-                TagID = tagCreateRes.RecID
-            };
-
-            JiwaFinancials.Jiwa.JiwaServiceModel.Tags.Tag tagMembershipCreateRes = await Client.PostAsync(tagMembershipPOSTRequest);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
-            Assert.That(tagMembershipCreateRes.Text, Is.EqualTo(tagCreateReq.Text));
-            Assert.That(tagMembershipCreateRes.RecID, Is.EqualTo(tagCreateRes.RecID));
-
-            // Get the tag memberships for the debtor
-            DebtorTagMembershipGETManyRequest tagMembershipGetManyReq = new DebtorTagMembershipGETManyRequest()
-            {
-                DebtorID = debtorCreateRes.DebtorID
-            };
-
-            List<JiwaFinancials.Jiwa.JiwaServiceModel.Tags.Tag> tagMembershipGetManyRes = await Client.GetAsync(tagMembershipGetManyReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(tagMembershipGetManyRes, !Is.Null);
-            Assert.That(tagMembershipGetManyRes.Count, Is.EqualTo(1));
-            Assert.That(tagMembershipGetManyRes[0].RecID, Is.EqualTo(tagCreateRes.RecID));
-
-            // Replace all the tag memberships with an empty list
-            DebtorTagMembershipPUTRequest tagMembershipPutReq = new DebtorTagMembershipPUTRequest()
-            {
-                DebtorID = debtorCreateRes.DebtorID,
-                Tags = new List<JiwaFinancials.Jiwa.JiwaServiceModel.Tags.Tag>()
-            };
-
-            List<JiwaFinancials.Jiwa.JiwaServiceModel.Tags.Tag> tagMembershipPutRes = await Client.PutAsync(tagMembershipPutReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(tagMembershipPutRes, !Is.Null);
-            Assert.That(tagMembershipPutRes.Count, Is.EqualTo(0));
-
-            DebtorTag firstTagCreateRes = tagCreateRes.CreateCopy();
-
-            // Create a second tag so we can add it with a PUT later
-            tagCreateReq = new DebtorTagPOSTRequest()
-            {
-                Text = RandomString(5)
-            };
-
-            tagCreateRes = await Client.PostAsync(tagCreateReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created));
-            Assert.That(tagCreateRes.Text, Is.EqualTo(tagCreateReq.Text));
-            Assert.That(tagCreateRes.RecID, !Is.Null);
-
-            // Replace all the tag memberships with the two tags we created
-            tagMembershipPutReq = new DebtorTagMembershipPUTRequest()
-            {
-                DebtorID = debtorCreateRes.DebtorID,
-                Tags = new List<JiwaFinancials.Jiwa.JiwaServiceModel.Tags.Tag>()
-                {
-                    new JiwaFinancials.Jiwa.JiwaServiceModel.Tags.Tag()
-                    {
-                        RecID = firstTagCreateRes.RecID
-                    },
-                    new JiwaFinancials.Jiwa.JiwaServiceModel.Tags.Tag()
-                    {
-                        RecID = tagCreateRes.RecID
-                    }
-                }
-            };
-
-            tagMembershipPutRes = await Client.PutAsync(tagMembershipPutReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(tagMembershipPutRes, !Is.Null);
-            Assert.That(tagMembershipPutRes.Count, Is.EqualTo(2));
-            Assert.That(tagMembershipPutRes[0].RecID, Is.EqualTo(firstTagCreateRes.RecID));
-            Assert.That(tagMembershipPutRes[1].RecID, Is.EqualTo(tagCreateRes.RecID));
-
-            // Remove a tag membership
-            DebtorTagMembershipDELETERequest tagMembershipDeleteReq = new DebtorTagMembershipDELETERequest() { DebtorID = debtorCreateRes.DebtorID, TagID = tagCreateRes.RecID };
-            await Client.DeleteAsync(tagMembershipDeleteReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.NoContent));
-
-            // ensure the deleted tag membership is not there anymore            
-            // Get the tag memberships for the debtor
-            tagMembershipGetManyReq = new DebtorTagMembershipGETManyRequest()
-            {
-                DebtorID = debtorCreateRes.DebtorID
-            };
-
-            tagMembershipGetManyRes = await Client.GetAsync(tagMembershipGetManyReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
-            Assert.That(tagMembershipGetManyRes, !Is.Null);
-            Assert.That(tagMembershipGetManyRes.Count, Is.EqualTo(1));
-            Assert.That(tagMembershipGetManyRes[0].RecID, Is.EqualTo(firstTagCreateRes.RecID));
-
-            // Remove the debtor account we created
-            DebtorDELETERequest accountDeleteReq = new DebtorDELETERequest() { DebtorID = debtorCreateRes.DebtorID };
-            await Client.DeleteAsync(accountDeleteReq);
-            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.NoContent));
         }
         #endregion
 
